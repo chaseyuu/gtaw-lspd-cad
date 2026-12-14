@@ -84,8 +84,8 @@
 
 /* settings */
 .c1-on .settings-dialog{width:320px!important;padding:0!important;font:12px/1.25 var(--c1-font)!important;color:var(--c1-ink)!important;background:var(--c1-surface)!important;
-  border:1px solid var(--c1-line)!important;border-radius:5px 5px 0 0!important;box-shadow:3px 5px 14px rgba(0,0,0,.45)!important;overflow:hidden}
-.c1-on .settings-dialog .dialog-header{height:26px!important;padding:0 0 0 9px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  border:1px solid var(--c1-line)!important;border-radius:5px 5px 0 0!important;box-shadow:3px 5px 14px rgba(0,0,0,.45)!important}
+.c1-on .settings-dialog .dialog-header{border-radius:4px 4px 0 0!important;height:26px!important;padding:0 0 0 9px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
   background:linear-gradient(var(--c1-title-top),var(--c1-title-mid) 45%,var(--c1-title-bot))!important;border-bottom:1px solid var(--c1-line)!important}
 .c1-on .settings-dialog .dialog-header span{color:#fff!important;font-weight:700!important;font-size:12px!important;line-height:25px!important;text-shadow:0 1px 1px rgba(0,0,0,.55)!important}
 .c1-on .settings-dialog .dialog-body{padding:14px 16px 2px!important;background:var(--c1-panel)!important}

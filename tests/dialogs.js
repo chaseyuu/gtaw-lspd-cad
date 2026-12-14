@@ -45,6 +45,15 @@ ok(c.w===380&&c.t==='"Yeni Vaka Oluştur"'&&c.ok==='"Vaka Oluştur"','create dia
 ok(c.pad==='12px'&&c.bh<=26,'create dialog: compact body and buttons');
 await p.screenshot({path:path.join(__dirname,'dlg-create.png')});
 await p.click('#cm-ok');ok(await p.evaluate(()=>window.__cm_ok)===1,'Vaka Oluştur presses the original');
+// The original theme list hangs below the settings window (position:absolute) and holds 11 entries,
+// so the window must not clip it: every entry, down to Windows XP, has to be reachable.
+await p.addStyleTag({content:'.settings-theme-menu{display:none;position:absolute;top:100%;left:0;right:0;z-index:99999}.settings-theme-menu.show{display:block}.settings-theme-item{padding:6px 8px;font-size:11px}'});
+await p.evaluate(()=>{const dd=document.querySelector('.settings-theme-dropdown'),m=document.createElement('div');m.className='settings-theme-menu show';
+  ['default','dark','modern-dark','modern-dark','modern-dark','modern-dark-lssd','modern-dark-lssd','modern-dark-lssd','lspd','win98','winxp'].forEach(v=>{const i=document.createElement('div');i.className='settings-theme-item';i.dataset.themeValue=v;i.textContent=v;m.appendChild(i)});
+  dd.appendChild(m);document.getElementById('sd').style.display='block'});
+await p.waitForTimeout(300);
+const hidden=await p.evaluate(()=>[...document.querySelectorAll('.settings-theme-item')].filter(i=>{const q=i.getBoundingClientRect();return document.elementFromPoint(q.left+q.width/2,q.top+q.height/2)!==i}).map(i=>i.dataset.themeValue));
+ok(hidden.length===0,'theme list is not clipped by the settings window'+(hidden.length?' (hidden: '+hidden.join(',')+')':''));
 await p.evaluate(()=>__c1.uninstall('off'));
 ok(await p.evaluate(()=>!document.querySelector('[data-c1l],[data-c1d],[data-c1w],[data-c1]')),'uninstall clears dialog tags');
 ok(errs.length===0,'no page errors '+errs.join('|'));
