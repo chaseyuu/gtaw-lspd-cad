@@ -1,0 +1,78 @@
+# Builds gtaw-lspd-cad.asi on GitHub and publishes it as a release.
+# Runs when a v* tag is pushed, or by hand from the Actions tab for an existing tag.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build and release (for example v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+  id-token: write       # signed build provenance
+  attestations: write
+
+jobs:
+  release:
+    runs-on: windows-2022
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - name: Keep line endings as they are in the repository
+        shell: pwsh
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Set up MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-binutils
+            mingw-w64-x86_64-python
+
+      - name: Build
+        shell: msys2 {0}
+        run: bash tools/build-mingw.sh
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $ver = $env:TAG.TrimStart('v')
+          $hash = (Get-FileHash build\package\gtaw-lspd-cad.asi -Algorithm SHA256).Hash.ToLower()
+          $fence = '```'
+          $notes = Get-Content -Raw .github\release-notes.md
+          $notes += "`n### Verification`n"
+          $notes += "``gtaw-lspd-cad.asi`` is built and signed by GitHub Actions from tag ``$env:TAG``. The signature can be checked with the GitHub CLI:`n"
+          $notes += "$fence`ngh attestation verify gtaw-lspd-cad.asi --repo $env:GITHUB_REPOSITORY`n$fence`n"
+          $notes += "SHA-256: ``$hash```n"
+          Set-Content -Encoding utf8 notes.md $notes
+          "VER=$ver" >> $env:GITHUB_ENV
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: build/package/gtaw-lspd-cad.asi
+
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = @('build\package\gtaw-lspd-cad.asi')
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:TAG $files --clobber
+            gh release edit $env:TAG --notes-file notes.md
+          } else {
+            gh release create $env:TAG $files --title $env:TAG --notes-file notes.md
+          }

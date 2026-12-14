@@ -1,0 +1,158 @@
+/* ---- dialogs: restyles the original windows (incident detail, new incident,
+ * settings, others). The original size/padding rules (900x700, 15-20px padding, 16px title) are overridden here. ---- */
+.c1-on [data-c1l]{font-size:0!important;letter-spacing:0!important}
+.c1-on [data-c1l]::after{content:attr(data-c1l);font-size:12px}
+.c1-on [data-c1l] i{font-size:12px!important;margin-right:5px}
+.c1-on .modal-content [data-c1l]::after,.c1-on .modal-content [data-c1l] i{font-size:12px}
+
+/* window box */
+.c1-on .modal-content,.c1-on .modal-content *,.c1-on .settings-dialog,.c1-on .settings-dialog *{box-sizing:border-box!important}
+.c1-on .modal-overlay{background:rgba(0,0,0,.35)!important}
+.c1-on .modal-content{width:420px!important;height:auto!important;max-width:94vw!important;max-height:92vh!important;min-height:0!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:0!important;
+  font:12px/1.25 var(--c1-font)!important;color:var(--c1-ink)!important;background:var(--c1-surface)!important;
+  border:1px solid var(--c1-line)!important;border-radius:5px 5px 0 0!important;box-shadow:3px 5px 14px rgba(0,0,0,.45)!important}
+.c1-on .modal-content *{font-family:var(--c1-font)!important}
+.c1-on .modal-content[data-c1d="incident"]{width:540px!important}
+.c1-on .modal-content[data-c1d="create"]{width:380px!important}
+
+/* title */
+.c1-on .modal-content .modal-header{flex:none!important;height:26px!important;min-height:0!important;padding:0 0 0 9px!important;display:flex!important;align-items:flex-start!important;
+  background:linear-gradient(var(--c1-title-top),var(--c1-title-mid) 45%,var(--c1-title-bot))!important;border-bottom:1px solid var(--c1-line)!important;border-radius:4px 4px 0 0!important}
+.c1-on .modal-content .modal-header h3{flex:1!important;margin:0!important;color:#fff!important;font-weight:700!important;font-size:12px!important;line-height:25px!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.55)!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c1-on .modal-content .modal-header h3[data-c1l]::after{font-size:12px}
+.c1-on .modal-close-btn,.c1-on .dialog-close{width:38px!important;height:18px!important;min-height:0!important;padding:0!important;margin:0 4px 0 0!important;flex:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid rgba(20,40,90,.8)!important;border-top:0!important;border-radius:0 0 3px 3px!important;
+  background:linear-gradient(#e9a08f,#cf5a3f 50%,#b5381f)!important;color:#fff!important;font:700 13px/1 Arial,sans-serif!important;text-shadow:0 1px 0 rgba(0,0,0,.4)!important;box-shadow:none!important}
+.c1-on .modal-close-btn:hover,.c1-on .dialog-close:hover{filter:brightness(1.12)}
+.c1-on .modal-close-btn:active,.c1-on .dialog-close:active{filter:brightness(.85)}
+
+/* body */
+.c1-on .modal-content .modal-body{flex:1 1 auto!important;min-height:0!important;overflow:auto!important;padding:12px 14px 8px!important;background:var(--c1-panel)!important;color:var(--c1-ink)!important}
+.c1-on .modal-content .form-group{margin:0 0 12px!important}
+.c1-on .modal-content .form-label,.c1-on .modal-content label{display:block;font-size:12px!important;font-weight:700!important;color:var(--c1-ink)!important;margin:0 0 4px!important}
+.c1-on .modal-content .form-input,.c1-on .modal-content textarea,.c1-on .modal-content input[type="text"],.c1-on .modal-content .dropdown-toggle{
+  min-height:24px!important;padding:2px 5px!important;font-size:12px!important;background:#fff!important;color:#000!important;border:1px solid var(--c1-field)!important;
+  border-top-color:#7a8a9e!important;border-radius:2px!important;box-shadow:inset 0 1px 1px rgba(0,0,0,.08)!important}
+.c1-on .modal-content textarea{padding:4px 5px!important;min-height:36px!important}
+.c1-on .modal-content .input-group{display:flex!important;gap:6px!important;align-items:stretch!important}
+.c1-on .modal-content .input-group .form-input{flex:1;min-width:0}
+.c1-on .modal-content .dropdown-toggle{display:flex!important;align-items:center!important;justify-content:space-between!important;cursor:default!important}
+
+/* buttons: one size everywhere */
+.c1-on .modal-content .btn,.c1-on .settings-dialog .btn{min-height:24px!important;height:auto!important;padding:2px 11px!important;font-size:12px!important;font-weight:400!important;
+  line-height:18px!important;border-radius:3px!important;width:auto!important;margin:0!important;white-space:nowrap!important;letter-spacing:0!important;text-transform:none!important}
+.c1-on .modal-content .btn-small{padding:2px 8px!important}
+.c1-on .modal-content .input-group .btn{width:30px!important;padding:0!important;flex:none!important}
+.c1-on .modal-content .btn-primary,.c1-on .modal-content .btn-danger,.c1-on .modal-content .btn-share{font-weight:700!important}
+.c1-on .modal-content .btn-primary{text-shadow:0 1px 0 rgba(0,0,0,.4)!important}
+.c1-on .modal-content .btn-share{background:linear-gradient(#8cb4e0,#5a8fc0)!important;color:#fff!important;border-color:#4a7aa8!important}
+
+/* footer bar */
+.c1-on .modal-content .modal-actions{flex:none!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:6px!important;
+  padding:8px 12px!important;margin:0!important;border-top:1px solid #c5ced9!important;background:var(--c1-surface)!important}
+.c1-on .modal-content[data-c1d="incident"] .modal-actions{justify-content:flex-start!important}
+.c1-on .modal-content [data-c1="m-share"],.c1-on .modal-content .share-btn-wrapper{order:1}
+.c1-on .modal-content [data-c1="m-resp"]{order:2}
+.c1-on .modal-content [data-c1="m-map"]{order:3}
+.c1-on .modal-content [data-c1="m-end"]{order:9;margin-left:auto!important}
+.c1-on .modal-content .share-btn-wrapper{position:relative}
+.c1-on .share-popover{background:#f0f0f8!important;border:1px outset #c0c0c0!important;border-radius:3px!important;min-width:130px!important;padding:4px!important;box-shadow:2px 2px 6px rgba(0,0,0,.3)!important;font-size:11px!important}
+
+/* incident detail */
+.c1-on [data-c1d="incident"] .incident-details-section{padding:0!important;margin:0!important;background:none!important;border:0!important}
+.c1-on [data-c1d="incident"] .incident-details-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;margin:0!important;border:1px solid #c9d3e0!important;border-bottom:0!important;background:#fff!important}
+.c1-on [data-c1d="incident"] .detail-item{display:grid!important;grid-template-columns:100px 1fr!important;padding:0!important;margin:0!important;border:0!important;border-bottom:1px solid #e4e9f0!important;border-radius:0!important;background:#fff!important;min-width:0}
+.c1-on [data-c1d="incident"] .detail-item[data-c1w]{grid-column:1 / -1}
+.c1-on [data-c1d="incident"] .detail-label{margin:0!important;padding:4px 8px!important;font-size:12px!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;
+  color:#3b4a63!important;background:#f2f5fa!important;border-right:1px solid #e4e9f0!important}
+.c1-on [data-c1d="incident"] .detail-value{padding:4px 8px!important;font-size:12px!important;font-weight:400!important;color:var(--c1-ink)!important;min-width:0;overflow-wrap:anywhere}
+.c1-on [data-c1d="incident"] .incident-log-section,.c1-on [data-c1d="incident"] .incident-comments-section{margin:12px 0 0!important;padding:0!important;border:1px solid #7f9db9!important;background:#fff!important}
+.c1-on [data-c1="m-sh"]{display:block!important;margin:0!important;padding:5px 8px!important;background:#f2f5fa!important;border:0!important;border-bottom:1px solid #c9d3e0!important;color:#0d2c5a!important;font-weight:700!important}
+.c1-on [data-c1="m-sh"]::after{font-weight:700}
+.c1-on [data-c1d="incident"] .incident-log-content,.c1-on [data-c1d="incident"] .incident-log{max-height:120px!important;min-height:34px!important;overflow:auto!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important}
+.c1-on [data-c1d="incident"] .log-entry,.c1-on [data-c1d="incident"] .comment-entry{margin:0!important;padding:5px 8px!important;border:0!important;border-bottom:1px solid #eef1f6!important;border-radius:0!important;background:none!important;color:var(--c1-ink)!important}
+.c1-on [data-c1d="incident"] .log-header,.c1-on [data-c1d="incident"] .comment-header{font-size:12px!important;font-weight:700!important;color:var(--c1-ink)!important;margin:0!important}
+.c1-on [data-c1d="incident"] .log-content,.c1-on [data-c1d="incident"] .comment-text{font-size:12px!important;color:var(--c1-ink)!important}
+.c1-on [data-c1d="incident"] .log-time,.c1-on [data-c1d="incident"] .comment-time{font-size:11px!important;font-style:normal!important;color:var(--c1-soft)!important;margin:2px 0 0!important}
+.c1-on [data-c1d="incident"] .incident-comments-content{max-height:120px!important;min-height:34px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important}
+.c1-on [data-c1d="incident"] .comment-input-area{display:flex!important;gap:8px!important;align-items:stretch!important;padding:8px!important;border-top:1px solid #c9d3e0!important;background:#f7f9fc!important}
+.c1-on [data-c1d="incident"] .comment-input-area textarea{flex:1!important;resize:none!important;margin:0!important}
+.c1-on [data-c1d="incident"] .comment-input-area .btn{width:68px!important;flex:none!important}
+.c1-on .comment-badge{display:none!important}
+
+/* settings */
+.c1-on .settings-dialog{width:320px!important;padding:0!important;font:12px/1.25 var(--c1-font)!important;color:var(--c1-ink)!important;background:var(--c1-surface)!important;
+  border:1px solid var(--c1-line)!important;border-radius:5px 5px 0 0!important;box-shadow:3px 5px 14px rgba(0,0,0,.45)!important;overflow:hidden}
+.c1-on .settings-dialog .dialog-header{height:26px!important;padding:0 0 0 9px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  background:linear-gradient(var(--c1-title-top),var(--c1-title-mid) 45%,var(--c1-title-bot))!important;border-bottom:1px solid var(--c1-line)!important}
+.c1-on .settings-dialog .dialog-header span{color:#fff!important;font-weight:700!important;font-size:12px!important;line-height:25px!important;text-shadow:0 1px 1px rgba(0,0,0,.55)!important}
+.c1-on .settings-dialog .dialog-body{padding:14px 16px 2px!important;background:var(--c1-panel)!important}
+.c1-on .settings-dialog .dialog-row{display:grid!important;grid-template-columns:70px 1fr 44px!important;gap:8px!important;align-items:center!important;margin:0 0 12px!important}
+.c1-on .settings-dialog .dialog-label{font-weight:700!important;font-size:12px!important;color:var(--c1-ink)!important}
+.c1-on .settings-dialog .dialog-value{text-align:right!important;font-weight:700!important;font-size:12px!important}
+.c1-on .settings-dialog input[type="range"]{width:100%!important;margin:0!important}
+.c1-on .settings-dialog .settings-theme-dropdown{grid-column:2 / 4;position:relative}
+.c1-on .settings-dialog .settings-theme-toggle{height:24px!important;padding:2px 5px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+  background:#fff!important;color:#000!important;border:1px solid var(--c1-field)!important;border-top-color:#7a8a9e!important;border-radius:2px!important;font-size:12px!important}
+.c1-on .settings-dialog .settings-theme-menu{background:#fff!important;color:#000!important;border:1px solid #707070!important;box-shadow:2px 2px 4px rgba(0,0,0,.35)!important;padding:2px 0!important;border-radius:0!important}
+.c1-on .settings-dialog .settings-theme-item{padding:4px 10px!important;font-size:12px!important;background:none!important;color:#000!important}
+.c1-on .settings-dialog .settings-theme-item:hover,.c1-on .settings-dialog .settings-theme-item.active{background:#2f6fd6!important;color:#fff!important}
+/* label swap comes last: it must be more specific than the font-size rules above */
+.c1-on .modal-content .modal-header h3[data-c1l],.c1-on .modal-content .btn[data-c1l],.c1-on .modal-content button[data-c1l],.c1-on .modal-content [data-c1="m-sh"][data-c1l]{font-size:0!important}
+.c1-on .modal-content button[data-c1l]{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.c1-on .modal-content .form-group>textarea,.c1-on .modal-content .form-group>.form-input,.c1-on .modal-content .custom-dropdown{width:100%!important;max-width:none!important}
+.c1-on .modal-content .form-group>textarea{resize:none!important}
+
+/* Font Awesome glyphs do not render in our font: hide them and draw the needed icons as SVG. */
+.c1-on .modal-content button i,.c1-on .modal-content .btn i{display:none!important}
+.c1-on .modal-content [data-c1="m-share"]::before,.c1-on .modal-content .btn-share::before{content:"";width:13px;height:13px;margin-right:5px;flex:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%223.5%22%20r%3D%222.1%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%224%22%20cy%3D%228%22%20r%3D%222.1%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212.5%22%20r%3D%222.1%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M5.8%207l4.4-2.6M5.8%209l4.4%202.6%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%20fill%3D%22none%22/%3E%3C/svg%3E") center/13px no-repeat}
+.c1-on .modal-content .input-group .btn::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%201.4a4.6%204.6%200%200%200-4.6%204.6c0%203.3%204.6%208.6%204.6%208.6s4.6-5.3%204.6-8.6A4.6%204.6%200%200%200%208%201.4z%22%20fill%3D%22%23d3202a%22%20stroke%3D%22%238b1216%22%20stroke-width%3D%22.9%22/%3E%3Ccircle%20cx%3D%228%22%20cy%3D%226%22%20r%3D%221.8%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E") center/16px no-repeat}
+.c1-on .modal-content .input-group .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:0!important}
+.c1-on .modal-content .btn-share{display:inline-flex!important;align-items:center!important}
+
+/* button states: coloured buttons must not turn light grey and flash on hover */
+.c1-on .btn-primary:hover{border-color:#2a5aa0!important;background:linear-gradient(#82b4f0 0 49%,#4d88dc 50%,#3a78cc)!important;color:#fff!important}
+.c1-on .btn-primary:active{background:linear-gradient(#2f6bc0,#2557a2)!important;color:#fff!important}
+.c1-on .btn-danger:hover{border-color:#8a2418!important;background:linear-gradient(#ee8b7e,#cc4536)!important;color:#fff!important}
+.c1-on .btn-danger:active{background:#a82f22!important;color:#fff!important}
+.c1-on .btn-share:hover{border-color:#4a7aa8!important;background:linear-gradient(#9cc2ea,#6a9dcc)!important;color:#fff!important}
+.c1-on .btn-share:active{background:#4f84b6!important;color:#fff!important}
+.c1-on .modal-content .btn-primary,.c1-on .modal-content .btn-danger,.c1-on .modal-content .btn-share{text-shadow:none!important}
+#c1-shell .c1-btn.pri{text-shadow:none}
+#c1-shell .c1-btn.pri:hover{border-color:#2a5aa0;background:linear-gradient(#82b4f0 0 49%,#4d88dc 50%,#3a78cc);color:#fff}
+#c1-shell .c1-btn.pri:active{background:linear-gradient(#2f6bc0,#2557a2);color:#fff}
+
+/* incident detail: location heading */
+.c1-on [data-c1="m-loc"]{display:block!important;margin:0 0 8px!important;padding:5px 6px!important;text-align:center!important;background:#e6eef9!important;
+  border:1px solid #b8c7de!important;border-radius:0!important;box-shadow:none!important;color:var(--c1-ink)!important;font-size:13px!important;font-weight:700!important}
+.c1-on [data-c1="m-loc"] *{display:inline!important;margin:0!important;padding:0!important;border:0!important;background:none!important;font-size:13px!important;font-weight:700!important;color:var(--c1-ink)!important}
+.c1-on [data-c1="m-loc"]::before{content:attr(data-c1p)}
+/* sub-items of a section heading such as "(0)" */
+.c1-on [data-c1="m-sh"]>*{display:none!important}
+/* log: "Call opened." + time */
+.c1-on [data-c1log]{font-size:0!important;color:var(--c1-ink)!important}
+.c1-on [data-c1log]::before{content:attr(data-c1log);display:block;font-size:12px;font-weight:700;color:var(--c1-ink)}
+.c1-on [data-c1log]::after{content:attr(data-c1t);display:block;font-size:11px;color:var(--c1-soft)}
+.c1-on [data-c1d="incident"] .detail-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* settings: rows stacked, scrollbar visible */
+.c1-on .settings-dialog .dialog-body{display:block!important}
+.c1-on .settings-dialog input[type="range"]{-webkit-appearance:auto!important;appearance:auto!important;height:18px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.c1-on .settings-dialog .settings-theme-toggle span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c1-on [data-c1d="incident"] [data-c1log],.c1-on [data-c1d="incident"] .detail-label[data-c1l]{font-size:0!important}
+.c1-on [data-c1d="incident"] .detail-label[data-c1l]::after{font-size:12px}
+.c1-on [data-c1d="incident"] .incident-comments-content>:not(.comment-entry),.c1-on [data-c1d="incident"] .incident-log>:not(.log-entry){display:block;padding:8px!important;margin:0!important;font-style:normal!important;color:var(--c1-ink)!important}
+.c1-on [data-c1d="incident"] .incident-comments-content>[data-c1l]{font-size:0!important}
+.c1-on [data-c1d="incident"] .detail-value[data-c1l],.c1-on [data-c1d="incident"] .comment-time[data-c1l],.c1-on [data-c1d="incident"] .log-time[data-c1l]{font-size:0!important}
+.c1-on [data-c1d="incident"] .detail-value[data-c1l]::after{font-size:12px}
+.c1-on [data-c1d="incident"] .comment-time[data-c1l]::after,.c1-on [data-c1d="incident"] .log-time[data-c1l]::after{font-size:11px}
+/* settings: our Language row and translated game labels */
+.c1-on .settings-dialog [data-c1set] select{grid-column:2 / 4;width:100%;height:24px!important;padding:2px 5px!important;background:#fff!important;color:#000!important;
+  border:1px solid var(--c1-field)!important;border-top-color:#7a8a9e!important;border-radius:2px!important;font:12px var(--c1-font)!important}
+.c1-on .settings-dialog .dialog-header span[data-c1l],.c1-on .settings-dialog .dialog-label[data-c1l]{font-size:0!important}
+.c1-on .settings-dialog .dialog-header span[data-c1l]::after,.c1-on .settings-dialog .dialog-label[data-c1l]::after{content:attr(data-c1l);font-size:12px}
+
+/* The CAD's own notification bar ("Unit saved" and similar) is hidden: it is only in Turkish. */
+.c1-on .notification-bar{display:none!important}

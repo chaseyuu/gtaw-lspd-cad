@@ -1,0 +1,220 @@
+/* ---- shell (our own interface). No motion; :hover/:active only. ---- */
+.c1-shell-on [data-c1="nav"],.c1-shell-on [data-c1="tabs"]{position:absolute!important;left:0;top:0;width:0!important;height:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important;border:0!important}
+.c1-shell-on [data-c1="content"]{flex:1 1 auto!important;min-height:0!important}
+/* Original content under our page: branches without a dialog get data-c1x (display:none, see hideOrig). */
+.c1-shell-on.c1-pg [data-c1="content"]{visibility:hidden!important;flex:0 0 0!important;height:0!important;min-height:0!important;padding:0!important;border:0!important;overflow:visible!important}
+.c1-shell-on.c1-pg [data-c1="content"] .modal-overlay,.c1-shell-on.c1-pg [data-c1="content"] .modal-overlay *{visibility:visible}
+.c1-shell-on.c1-pg [data-c1="content"] [data-c1x]{display:none!important}
+#c1-shell{display:contents}
+#c1-shell .c1-sprite{position:absolute;width:0;height:0;overflow:hidden}
+#c1-shell{font-size:12px;line-height:1.25}
+#c1-shell,#c1-shell *{box-sizing:border-box;font-family:var(--c1-font)}
+#c1-shell .c1-page,#c1-shell .c1-page *{font-size:12px}
+#c1-shell .c1-page .c1-thead,#c1-shell .c1-page .c1-r{font-size:11.5px}
+#c1-shell button{font:inherit;color:inherit;cursor:default}
+
+/* function strip */
+#c1-shell .c1-strip{height:62px;flex:none;display:flex;padding:3px 3px 0;background:linear-gradient(#5f9ce6,#3d77c9 55%,#2c5fae);border-bottom:1px solid #1f4686}
+#c1-shell .c1-fk{flex:1 1 0;min-width:max-content;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:4px 3px 2px;
+  background:transparent;border:0;border-left:1px solid rgba(255,255,255,.22);border-right:1px solid rgba(10,35,85,.35);color:#fff}
+#c1-shell .c1-fk svg{width:36px;height:36px;flex:none}
+#c1-shell .c1-fk span{display:block;font-size:9.5px;line-height:11px;font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.6);height:13px;padding-top:2px;white-space:nowrap}
+#c1-shell .c1-fk:hover{background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.06))}
+#c1-shell .c1-fk:active{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.08));padding-top:4px}
+#c1-shell .c1-fk[aria-current="page"]{background:linear-gradient(#effcff,#a6e0f3);color:#0b2a55}
+#c1-shell .c1-fk[aria-current="page"] span{text-shadow:none}
+#c1-shell .c1-fk.on{background:linear-gradient(#fdfdfb,#c5ecb8);color:#0b2a55;box-shadow:inset 0 -4px 0 var(--c1-ok)}
+#c1-shell .c1-fk.on span{text-shadow:none}
+#c1-shell .c1-sep{flex:none;width:5px}
+
+/* info row */
+#c1-shell .c1-info{height:30px;flex:none;display:flex;align-items:center;gap:8px;padding:0 6px 0 10px;background:linear-gradient(#f5f8fc,#d5e0ee);border-top:1px solid #fff;border-bottom:1px solid #8aa1bd;color:var(--c1-ink)}
+#c1-shell .c1-who{font-weight:700;font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#c1-shell .c1-login{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--c1-soft);white-space:nowrap}
+#c1-shell .c1-login b{width:16px;height:16px;line-height:16px;text-align:center;color:#fff;font-size:11px;background:var(--c1-ok);border:1px solid rgba(0,0,0,.45)}
+#c1-shell .c1-login[data-on="0"] b{background:var(--c1-bad)}
+#c1-shell .c1-login i{font-style:normal}
+#c1-shell .c1-mail{display:flex;align-items:center;gap:4px;height:22px;padding:0 6px;border:1px solid transparent;background:none;font-weight:700;font-size:11px;color:#0b2a55}
+#c1-shell .c1-mail svg{width:20px;height:16px}
+#c1-shell .c1-mail em{font-style:normal;font-weight:400}
+#c1-shell .c1-mail:hover{border-color:#7f9fcb;background:linear-gradient(#f6fbff,#c9defa)}
+#c1-shell .c1-mail:active{background:linear-gradient(#9dbfea,#cfe0f8)}
+#c1-shell .c1-mail[aria-current="page"]{border-color:#7f9fcb;background:linear-gradient(#effcff,#a6e0f3)}
+
+/* Calls */
+#c1-shell .c1-page{position:relative;display:none;flex:1 1 auto;min-height:0;flex-direction:column;padding:8px;overflow:hidden;background:linear-gradient(#a7c4ec,#cfdff5 50%,#e4edfa);color:var(--c1-ink)}
+.c1-pg #c1-shell .c1-page{display:flex}
+#c1-shell .c1-tabs{flex:none;display:flex;gap:2px;padding-left:2px;position:relative;z-index:1}
+#c1-shell .c1-tab{padding:5px 18px 6px;font-size:11.5px;font-weight:700;color:#0d2c5a;border:1px solid #6f8fc0;border-bottom:0;border-radius:3px 3px 0 0;background:linear-gradient(#fdfefe,#e3edf9);margin-bottom:-1px}
+#c1-shell .c1-tab.off{background:linear-gradient(#bcd2f0,#9dbbe6);color:#21406f;margin-bottom:0}
+#c1-shell .c1-panel{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--c1-panel);border:1px solid #6f8fc0}
+#c1-shell .c1-bar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px;background:#e6eef9;border-bottom:1px solid #b8c7de}
+#c1-shell .c1-grow{flex:1}
+#c1-shell .c1-seg{display:flex}
+#c1-shell .c1-seg button{height:24px;padding:0 12px;border:1px solid #8c97a6;background:linear-gradient(#fdfdfd,#dcdcdc);font-size:11.5px;color:#000}
+#c1-shell .c1-seg button+button{margin-left:-1px}
+#c1-shell .c1-seg button.on{background:linear-gradient(#bcd9f6,#8fbbea);border-color:#3c6fa8;font-weight:700}
+#c1-shell .c1-seg button:hover:not(.on){background:linear-gradient(#f6fbff,#c9defa)}
+#c1-shell .c1-btn{min-height:24px;padding:2px 11px;border:1px solid #707070;border-radius:3px;background:linear-gradient(#f4f4f4 0 49%,#e6e6e6 50%,#d2d2d2);color:#000;white-space:nowrap}
+#c1-shell .c1-btn:hover{border-color:#3c7fb1;background:linear-gradient(#eaf6fd 0 49%,#d9f0fc 50%,#bee6fd)}
+#c1-shell .c1-btn:active{border-color:#2c628b;background:linear-gradient(#c5e4f6,#98d1ef)}
+#c1-shell .c1-btn.pri{border-color:#2a5aa0;background:linear-gradient(#6fa5ea 0 49%,#3f7bd0 50%,#2f6bc0);color:#fff;font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+#c1-shell .c1-row{display:grid;grid-template-columns:74px 68px 86px 104px 1fr 64px 52px;align-items:center}
+#c1-shell .c1-thead{flex:none;overflow:hidden;scrollbar-gutter:stable;background:linear-gradient(#fafafa,#dedede);border-bottom:1px solid #a9b3c1;font-weight:700;font-size:11.5px}
+#c1-shell .c1-thead>div{padding:5px 8px;border-right:1px solid #c3cad4}
+#c1-shell .c1-thead>div:last-child{border-right:0}
+#c1-shell .c1-tbody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;background:var(--c1-panel)}
+#c1-shell .c1-r{min-height:30px;border-bottom:1px solid #e4e9f0;border-left:4px solid transparent;font-size:11.5px}
+#c1-shell .c1-r[data-p="1"]{border-left-color:#d12d2d}
+#c1-shell .c1-r[data-p="2"]{border-left-color:#e6b800}
+#c1-shell .c1-r[data-p="3"]{border-left-color:#2e9b3f}
+#c1-shell .c1-r>div,#c1-shell .c1-thead>div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#c1-shell .c1-r>div{padding:3px 8px}
+#c1-shell .c1-r:hover{background:#dbe8f9}
+#c1-shell .c1-r.sel,#c1-shell .c1-r.sel:hover{background:#1f5fd0;color:#fff}
+#c1-shell .c1-r .c1-btn{min-height:20px;padding:0 9px}
+#c1-shell .c1-empty{padding:18px;color:var(--c1-soft)}
+
+/* other pages */
+#c1-shell .c1-in{height:24px;padding:2px 5px;background:#fff;color:#000;border:1px solid var(--c1-field);border-top-color:#7a8a9e;border-radius:2px;box-shadow:inset 0 1px 1px rgba(0,0,0,.08);width:100%;min-width:0}
+#c1-shell textarea.c1-in{height:auto;resize:vertical;font:inherit}
+#c1-shell .c1-bar .c1-in{max-width:300px}
+#c1-shell .c1-u{grid-template-columns:1.35fr 124px 92px 1fr 30px 30px}
+#c1-shell .c1-d{grid-template-columns:130px 110px 1fr}
+#c1-shell .c1-u>div:nth-child(5),#c1-shell .c1-thead.c1-u>div:nth-child(5){border-right:0}
+#c1-shell .c1-ic{width:22px;min-height:22px;padding:0;display:flex;align-items:center;justify-content:center}
+#c1-shell .c1-ic svg{width:14px;height:14px;flex:none}
+#c1-shell .c1-r .c1-btn.c1-ic{padding:0;min-height:22px}
+#c1-shell .c1-pbody{padding:12px 14px;overflow:auto;min-height:0;flex:1}
+#c1-shell .c1-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+#c1-shell .c1-fg{margin:0 0 12px}
+#c1-shell .c1-fg>label,#c1-shell .c1-sub{display:block;font-weight:700;margin:0 0 4px;color:#0d2c5a}
+#c1-shell .c1-rowf{display:flex;gap:6px;align-items:stretch}
+#c1-shell .c1-opts{display:flex;flex-wrap:wrap;gap:6px}
+#c1-shell .c1-list{border:1px solid #c9d3e0}
+#c1-shell .c1-msg{padding:6px 8px;border-bottom:1px solid #eef1f6;line-height:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#c1-shell .c1-msg.open{display:block}
+#c1-shell .c1-msgs{flex:none;height:150px}
+#c1-shell .c1-m{padding:5px 8px;border-bottom:1px solid #e4e9f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#c1-shell .c1-m:hover{background:#dbe8f9}
+#c1-shell .c1-m.sel,#c1-shell .c1-m.sel:hover{background:#1f5fd0;color:#fff}
+#c1-shell .c1-mtext{margin:8px 0;line-height:16px;white-space:pre-wrap}
+#c1-shell .c1-acts{display:flex;gap:8px}
+#c1-shell .c1-btnrow{display:flex;gap:6px;margin-top:6px}
+
+/* ---- window frame (the shell is display:contents, its parts are flex items of .callout-interface) ---- */
+.c1-shell-on [data-c1="header"]{order:0}
+#c1-shell .c1-strip,#c1-shell .c1-cmd,#c1-shell .c1-info{order:1}
+#c1-shell .c1-page,.c1-shell-on [data-c1="content"]{order:2}
+#c1-shell .c1-ab{order:3}
+#c1-shell .c1-tb{order:4}
+
+/* title bar: the original .header-bar, restyled in place so dragging still works */
+.c1-shell-on [data-c1="header"]{height:28px!important;padding:0 0 0 7px!important;align-items:stretch!important;
+  background:linear-gradient(var(--c1-title-top),var(--c1-title-mid) 45%,var(--c1-title-bot))!important;border-bottom:1px solid var(--c1-line)!important}
+.c1-shell-on [data-c1="header"] .header-left{display:flex!important;align-items:center!important;gap:6px!important;min-width:0}
+.c1-shell-on [data-c1="header"] .header-left>*{display:none!important}
+.c1-shell-on [data-c1="header"] .header-left::before{content:"C";flex:none;width:17px;height:17px;border-radius:50%;background:#d3202a;color:#fff;
+  font:700 11px/17px Arial,sans-serif;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.c1-shell-on [data-c1="header"] .header-left::after{content:"ChaseOne Mobile Client";font:700 12px/1 var(--c1-font);color:#fff;
+  text-shadow:0 1px 1px rgba(0,0,0,.55);white-space:nowrap}
+.c1-shell-on [data-c1="header"] .header-right{display:flex!important;align-items:flex-start!important;gap:0!important;height:100%}
+.c1-shell-on [data-c1="badge"],.c1-shell-on [data-c1="cog"]{display:none!important}
+.c1-shell-on [data-c1="header"] [data-c1="close"]{width:42px!important;height:19px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;
+  border:1px solid rgba(20,40,90,.8)!important;border-top:0!important;border-radius:0 0 3px 3px!important;
+  background:linear-gradient(#e9a08f,#cf5a3f 50%,#b5381f)!important;color:#fff!important;font:700 14px/1 Arial,sans-serif!important;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.c1-shell-on [data-c1="header"] [data-c1="close"]:hover{filter:brightness(1.12)}
+.c1-shell-on [data-c1="header"] [data-c1="close"]:active{filter:brightness(.85)}
+
+/* command line */
+#c1-shell .c1-cmd{flex:none;position:relative;display:flex;padding:3px 4px;background:#cfe0f6;border-top:1px solid #7f9fcb;border-bottom:1px solid #9db6d8}
+#c1-shell .c1-cmd .c1-in{flex:1;min-width:0;border-right:0;border-radius:2px 0 0 2px}
+#c1-shell .c1-cmdd{width:20px;height:24px;padding:0;border:1px solid var(--c1-field);border-top-color:#7a8a9e;border-radius:0 2px 2px 0;background:linear-gradient(#fdfdfd,#dcdcdc);display:flex;align-items:center;justify-content:center}
+#c1-shell .c1-cmdd svg{width:9px;height:6px}
+#c1-shell .c1-cmdd:hover{background:linear-gradient(#eaf6fd,#bee6fd)}
+#c1-shell .c1-cmdd:active{background:#c8d9ee}
+#c1-shell .c1-menu{position:absolute;z-index:30;top:100%;left:4px;min-width:200px;background:#fff;color:#000;border:1px solid #707070;box-shadow:2px 2px 4px rgba(0,0,0,.35);padding:2px 0}
+#c1-shell .c1-menu[hidden]{display:none}
+#c1-shell .c1-menu button{display:block;width:100%;text-align:left;padding:4px 10px;border:0;background:none;font-weight:400}
+#c1-shell .c1-menu button:hover{background:#2f6fd6;color:#fff}
+
+/* split info bar */
+#c1-shell .c1-info{height:34px;gap:0;padding:0}
+#c1-shell .c1-info>*{height:100%;display:flex;align-items:center;padding:0 9px;border-right:1px solid #8aa6cf;box-shadow:1px 0 0 #fff;flex:none}
+#c1-shell .c1-info .c1-who{flex:1;min-width:0;display:block;line-height:34px;font-size:13px}
+#c1-shell .c1-info .c1-mail{border:0;border-right:1px solid #8aa6cf;border-radius:0;height:100%}
+#c1-shell .c1-badge{padding:0 10px!important;color:#fff;font-weight:700;font-size:11px;white-space:nowrap;border-right:0!important;border-left:2px solid #5f7fb0;box-shadow:none!important;
+  background:var(--c1-ok);text-shadow:0 1px 0 rgba(0,0,0,.35);max-width:45%;overflow:hidden;text-overflow:ellipsis}
+#c1-shell .c1-badge:empty{display:none}
+#c1-shell .c1-badge[data-s="off"]{background:var(--c1-bad)}
+#c1-shell .c1-badge[data-s="go"]{background:var(--c1-go)}
+#c1-shell .c1-badge[data-s="c6"]{background:var(--c1-warn)}
+#c1-shell .c1-badge[data-s="tac"]{background:#8a4fb0}
+
+/* action bar */
+#c1-shell .c1-ab{height:36px;flex:none;display:flex;background:linear-gradient(#e9f1fb,#b3cdef);border-top:1px solid #7f9fcb}
+#c1-shell .c1-abb{flex:1 1 auto;min-width:max-content;padding:0 6px;border:0;border-left:1px solid rgba(255,255,255,.85);border-right:1px solid rgba(40,80,150,.35);
+  background:none;color:#0b2a55;font-weight:700;font-size:11px;white-space:nowrap}
+#c1-shell .c1-abb:first-child{border-left:0}
+#c1-shell .c1-abb:last-child{border-right:0}
+#c1-shell .c1-abb.act{border-left:2px solid rgba(40,80,150,.55)}
+#c1-shell .c1-abb:hover{background:linear-gradient(#f6fbff,#c9defa)}
+#c1-shell .c1-abb:active{background:linear-gradient(#9dbfea,#cfe0f8);padding-top:2px}
+#c1-shell .c1-abb.on{background:linear-gradient(#effcff,#a6e0f3);box-shadow:inset 0 -3px 0 var(--c1-warn)}
+#c1-shell .c1-abb.on[data-s="tac"]{box-shadow:inset 0 -3px 0 #8a4fb0}
+#c1-shell .c1-abb.on[data-s="go"]{box-shadow:inset 0 -3px 0 var(--c1-go)}
+
+/* task bar */
+#c1-shell .c1-tb{height:40px;flex:none;display:flex;align-items:stretch;background:#1b4fa8;border-top:1px solid #4a80d6;color:#fff}
+#c1-shell .c1-it{width:46px;display:flex;align-items:center;justify-content:center;position:relative}
+#c1-shell .c1-it svg{width:22px;height:22px}
+#c1-shell .c1-it::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:3px;background:rgba(255,255,255,.7)}
+#c1-shell .c1-it.start::after{display:none}
+#c1-shell .c1-it.start:hover,#c1-shell .c1-it:not(.on):hover{background:rgba(255,255,255,.14)}
+#c1-shell .c1-it.on{background:rgba(255,255,255,.24)}
+#c1-shell .c1-it.on::after{left:4px;right:4px;background:#fff}
+#c1-shell .c1-logo{width:22px;height:22px;border-radius:50%;background:#d3202a;color:#fff;font:700 14px/22px Arial,sans-serif;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+#c1-shell .c1-spc{flex:1}
+#c1-shell .c1-tray{display:flex;align-items:center;gap:10px;padding:0 12px 0 6px}
+#c1-shell .c1-tray svg{width:16px;height:16px}
+#c1-shell .c1-tg{width:28px;height:30px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center}
+#c1-shell .c1-tg:hover{background:rgba(255,255,255,.18)}
+#c1-shell .c1-tg:active{background:rgba(0,0,0,.2)}
+#c1-shell .c1-clock{font-size:11px;line-height:14px;text-align:center;min-width:56px}
+
+/* Messages */
+#c1-shell .c1-bhead{flex:none;padding:5px 8px;font-weight:700;color:#0d2c5a;background:#e6eef9;border-bottom:1px solid #b8c7de}
+#c1-shell .c1-mpane{flex:none;border-top:1px solid #b8c7de}
+#c1-shell .c1-mpane .c1-seg{margin-bottom:8px}
+#c1-shell .c1-end{justify-content:flex-end}
+#c1-shell .c1-msgs{flex:1 1 auto;height:auto;min-height:60px}
+
+/* window size: 600x900. The original's inline width and resize handle are overridden;
+ * on a short screen the height shrinks to fit. */
+.c1-shell-on .callout-interface{box-sizing:border-box!important;width:600px!important;min-width:0!important;height:900px!important;max-height:100vh!important;min-height:0!important}
+.c1-shell-on .resize-handle-e{display:none!important}
+
+/* Units: supervisor status/type menu (forwards to the original menu) */
+#c1-shell .c1-r>div.c1-ddc{padding:2px 4px}
+#c1-shell .c1-dd{display:flex;align-items:center;gap:4px;width:100%;height:20px;padding:0 5px;background:#fff;color:#000;border:1px solid var(--c1-field);border-radius:2px;text-align:left;cursor:default}
+#c1-shell .c1-dd>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#c1-shell .c1-dd svg{width:8px;height:6px;flex:none;fill:#404040}
+#c1-shell .c1-dd:hover,#c1-shell .c1-dd.open{border-color:#3c7fb1}
+#c1-shell .c1-ddm{top:0;left:0;min-width:120px;max-height:180px;overflow-y:auto}
+#c1-shell .c1-menu button.on{font-weight:700}
+/* Units: personnel tooltip (rank, name, call) */
+#c1-shell .c1-pn{border-bottom:1px dotted currentColor;cursor:default}
+#c1-shell .c1-tip{position:absolute;z-index:30;min-width:120px;padding:6px 8px;background:#fff;color:#000;border:1px solid #707070;box-shadow:2px 2px 4px rgba(0,0,0,.35);white-space:nowrap}
+#c1-shell .c1-tip-rk{font-size:10.5px;color:var(--c1-soft);text-transform:uppercase}
+#c1-shell .c1-tip-nm{font-weight:700;margin:1px 0 6px}
+#c1-shell .c1-call{min-height:20px;padding:0 10px;border-color:#2c7a35;background:linear-gradient(#6cc477 0 49%,#3fa64c 50%,#2f9a3b);color:#fff;font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+#c1-shell .c1-call:hover{border-color:#23662b;background:linear-gradient(#7dd088 0 49%,#4bb358 50%,#36a643)}
+#c1-shell .c1-call:active{background:linear-gradient(#2f9a3b,#3fa64c)}
+/* Units: two-line unit cell: call sign on top, officers below */
+#c1-shell .c1-u.c1-r{min-height:40px}
+#c1-shell .c1-u.c1-r>div.c1-uc{line-height:1.25}
+#c1-shell .c1-uc>b{display:block;font-size:12.5px;color:#0b2a6f;text-decoration:underline;overflow:hidden;text-overflow:ellipsis}
+#c1-shell .c1-uc>.c1-ns{display:block;font-size:10.5px;color:#5a6577;overflow:hidden;text-overflow:ellipsis}
+#c1-shell .c1-r.sel .c1-uc>b{color:#fff}
+#c1-shell .c1-r.sel .c1-uc>.c1-ns{color:#cfe0ff}
+#c1-shell .c1-uc .c1-pn{font-size:10.5px}

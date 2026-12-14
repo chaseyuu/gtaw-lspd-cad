@@ -1,0 +1,3 @@
+build/
+tests/*.png
+node_modules/
