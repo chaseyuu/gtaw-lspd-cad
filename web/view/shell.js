@@ -40,7 +40,14 @@
      * first and the buttons are pressed once React has drawn them. Runs only from a user click. */
     function viaMyUnit(ev, finders) {
       if (!ev || ev.isTrusted !== true) { emit('blocked', { why: 'untrusted' }); return; }
-      function run(tab) { finders.forEach(function (f) { var el = f(tab); if (el) el.click(); }); after(); }
+      // Each step runs after the page has drawn the previous one (the CAD sets the Status field from a state update;
+      // a Save pressed in the same tick would send the old value and the field would fall back).
+      function run(tab, i) {
+        i = i || 0;
+        var el = finders[i](tabEl('my-unit-tab') || tab); if (el) el.click();
+        after();
+        if (i + 1 < finders.length) setTimeout(function () { run(tab, i + 1); }, 150);
+      }
       var tab = tabEl('my-unit-tab');
       if (tab && finders[0](tab)) { run(tab); return; }
       if (!bridge.press('nav-myunit', ev)) return;
