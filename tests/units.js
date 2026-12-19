@@ -32,11 +32,11 @@ await p.click('#c1-pg .c1-ddm button:nth-child(5)');await p.waitForTimeout(350);
 ok(await p.evaluate(()=>window.__rstatus)==="TAC'ta"&&(await rows())[0][1]==='TAC',"TAC sends TAC'ta and shows TAC");
 // type dropdown, then outside click closes both
 await p.click('#c1-pg .c1-r:nth-child(1) .c1-dd >> nth=1');await p.waitForTimeout(250);
-ok((await p.evaluate(()=>[...document.querySelectorAll('#c1-pg .c1-ddm button')].map(b=>b.textContent).join('|')))==='Patrol|Command|Supervisor|Specialized','type menu shows dictionary name for the original options');
+ok((await p.evaluate(()=>[...document.querySelectorAll('#c1-pg .c1-ddm button')].map(b=>b.textContent).join('|')))==='Patrol|Command Staff|Supervisor|Specialized','type menu shows dictionary name for the original options');
 await p.mouse.click(300,880);await p.waitForTimeout(150);
 ok(!(await p.evaluate(()=>!!document.querySelector('#c1-pg .c1-ddm')))&&!(await p.evaluate(()=>!!document.querySelector('#roster-tab .roster-type-dropdown .dropdown-menu-custom.show'))),'outside click closes ours and the original');
 ok(await p.evaluate(()=>window.__rtype)===undefined,'no type change without a choice');
-ok((await rows())[0][2]==='Command','supervisor row: type button shows Command for Komuta');
+ok((await rows())[0][2]==='Command Staff','supervisor row: type button shows Command Staff for Komuta Kademesi');
 await p.click('#c1-pg .c1-r:nth-child(1) .c1-dd >> nth=1');await p.waitForTimeout(250);
 await p.click('#c1-pg .c1-ddm button:nth-child(3)');await p.waitForTimeout(350);
 ok(await p.evaluate(()=>window.__rtype)==='Amir','choosing Supervisor sends the original value (Amir)');

@@ -57,7 +57,7 @@
     'my.getloc': 'Use my location',
 
     /* Unit types */
-    'type.command': 'Command',
+    'type.command': 'Command Staff',
     'type.supervisor': 'Supervisor',
     'type.patrol': 'Patrol',
     'type.specialized': 'Specialized',
@@ -208,7 +208,7 @@
         avail: ['available'], unavail: ['unavailable'], resp: ['responding'], c6: ['code 6'], stolen: ['stolen vehicles'],
         msgs: ['messages'], myunit: ['my unit'], incidents: ['incidents'], bolo: ['bolo'], units: ['units']
       },
-      types: { command: ['command'], supervisor: ['supervisor'], patrol: ['patrol'], specialized: ['specialized'] },
+      types: { command: ['komuta kademesi', 'command staff', 'command'], supervisor: ['supervisor'], patrol: ['patrol'], specialized: ['specialized'] },
       status: { avail: ['available'], unavail: ['unavailable'], enroute: ['responding', 'en route'], backup: ['en route to backup'], tac: ['tac'] },
       buttons: { 'st.tac': ['tac'], 'st.backup': ['en route to backup'] },
       commands: {

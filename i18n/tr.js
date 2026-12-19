@@ -57,7 +57,7 @@
     'my.getloc': 'Konumumu al',
 
     /* Unit types */
-    'type.command': 'Command',
+    'type.command': 'Command Staff',
     'type.supervisor': 'Supervisor',
     'type.patrol': 'Patrol',
     'type.specialized': 'Specialized',
@@ -210,7 +210,7 @@
         avail: ['müsait'], unavail: ['müsait değil'], resp: ['yolda'], c6: ['code 6'], stolen: ['çalıntı araçlar'],
         msgs: ['mesajlar'], myunit: ['birimim'], incidents: ['olaylar'], bolo: ['bolo'], units: ['birimler']
       },
-      types: { command: ['komuta'], supervisor: ['amir'], patrol: ['devriye'], specialized: ['özel', 'özel birim'] },
+      types: { command: ['komuta kademesi', 'komuta'], supervisor: ['amir'], patrol: ['devriye'], specialized: ['özel', 'özel birim'] },
       status: { avail: ['müsait'], unavail: ['müsait değil'], enroute: ['yolda'], backup: ['destek için yolda'], tac: ["tac'ta"] },
       buttons: {  // original action-bar buttons
         'act.c6a': ['code 6 adam'], 'act.c6c': ['code 6 charles'], 'act.c7': ['code 7'],

@@ -58,8 +58,8 @@ const st=await p.evaluate(()=>{const d=document.querySelector('.settings-dialog'
    theme:getComputedStyle(d.querySelectorAll('.dialog-label')[1],'::after').content.replace(/"/g,'')}});
 ok(st.row&&st.val==='en'&&st.opts==='Türkçe,English'&&st.lab==='Language','settings: Language row ('+st.opts+')');
 ok(st.title==='Settings'&&st.size==='Size'&&st.theme==='Theme','settings labels in English: '+st.title+'/'+st.size+'/'+st.theme);
-const rows=await p.evaluate(()=>[...document.querySelectorAll('.settings-dialog [data-c1set]')].map(r=>r.firstChild.textContent+'='+[...r.querySelectorAll('option')].map(o=>o.textContent).join('/')));
-ok(rows.join(';')==='Language=Türkçe/English;Watch Tag=On/Off;Watch=Auto (by time)/2 (Day)/3 (Graveyard)/4 (Mid-Day)/5 (Specialized)/6 (Specialized)/7 (Specialized)','settings: watch rows ('+rows.join(';')+')');
+const setRows=await p.evaluate(()=>[...document.querySelectorAll('.settings-dialog [data-c1set]')].map(r=>r.firstChild.textContent+'='+[...r.querySelectorAll('option')].map(o=>o.textContent).join('/')));
+ok(setRows.join(';')==='Language=Türkçe/English;Watch Tag=On/Off;Watch=Auto (by time)/2 (Day)/3 (Graveyard)/4 (Mid-Day)/5 (Specialized)/6 (Specialized)/7 (Specialized)','settings: watch rows ('+rows.join(';')+')');
 await p.focus('[data-c1set="watch"] select');await p.keyboard.press('ArrowDown');await p.waitForTimeout(300);
 ok(await p.evaluate(()=>__c1.pref('watch')+'|'+localStorage.getItem('c1.watch'))==='2|2','picking a watch stores it');
 ok((await txt(p,'#c1-shell .c1-who'))[0]==='Call Sign: 2A3-W3','an existing suffix on the call sign is kept');
