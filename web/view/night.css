@@ -1,0 +1,102 @@
+/* Night skin, copied from the real PremierOne night mode: navy blue instead of white, light green text, dark navy
+ * keys with a sky-blue top edge. The title bar and task bar keep their blue. Loaded after the others; every rule
+ * is scoped to .c1-night. */
+.c1-on.c1-night{
+  --c1-surface:#0b1a68; --c1-panel:#030720; --c1-ink:#b4f56c; --c1-soft:#82c455; --c1-field:#4a6fd8;
+  --n-page-a:#1a3aa4; --n-page-b:#0f2580; --n-line:#3a5fd0; --n-edge:#dbe7ff; --n-text:#c8f98a; --n-white:#eaffd2;
+  --n-key:linear-gradient(#5f9fd6 0,#2a4a86 20%,#101a45 50%,#0b1236); --n-key-hover:linear-gradient(#8cc4f0 0,#3a64a8 22%,#16265e 55%,#0e1844);
+  --n-key-on:linear-gradient(#e2ffff,#a8eef4); --n-in:#0a1456; --n-row:#0f1c6a; --n-sel:#2a62d8; --n-btn-a:#1d34a0; --n-btn-b:#0c1a64;
+  color-scheme:dark;
+}
+
+/* function strip: dark navy keys, sky-blue edge on top, the pressed one lights up pale cyan */
+.c1-night #c1-shell .c1-strip{background:#0a1030;border-bottom:1px solid #4a7fd0}
+.c1-night #c1-shell .c1-fk{background:var(--n-key);color:var(--n-white);border-left-color:rgba(190,225,255,.35);border-right-color:rgba(0,0,0,.6)}
+.c1-night #c1-shell .c1-fk span{text-shadow:0 1px 0 rgba(0,0,0,.7)}
+.c1-night #c1-shell .c1-fk:hover{background:var(--n-key-hover)}
+.c1-night #c1-shell .c1-fk:active{background:linear-gradient(#2a4a86,#070c24)}
+.c1-night #c1-shell .c1-fk[aria-current="page"]{background:var(--n-key-on);color:#0b2a55;box-shadow:0 0 12px rgba(190,255,255,.55) inset}
+.c1-night #c1-shell .c1-fk[aria-current="page"] span{text-shadow:none}
+.c1-night #c1-shell .c1-fk.on{background:linear-gradient(#cdf6f6,#7fd0dc);color:#0b2a55;box-shadow:inset 0 -4px 0 var(--c1-ok)}
+.c1-night #c1-shell .c1-fk.on span{text-shadow:none}
+
+/* command line, info row */
+.c1-night #c1-shell .c1-cmd{background:#0a1a6a;border-top-color:#4a7fd0;border-bottom-color:#2a4fb8}
+.c1-night #c1-shell .c1-info{background:linear-gradient(#10206e,#0a1550);border-top-color:#2a4fb8;border-bottom-color:#4a7fd0;color:var(--c1-ink)}
+.c1-night #c1-shell .c1-info>*{border-right-color:#3a5fd0;box-shadow:none}
+.c1-night #c1-shell .c1-info .c1-mail{border-right-color:#3a5fd0}
+.c1-night #c1-shell .c1-mail{color:var(--n-text)}
+.c1-night #c1-shell .c1-mail:hover{border-color:#6a90f0;background:#16299a}
+.c1-night #c1-shell .c1-mail:active{background:#0a1550}
+.c1-night #c1-shell .c1-mail[aria-current="page"]{border-color:#6a90f0;background:linear-gradient(#d9ffff,#a8eef4);color:#0b2a55}
+.c1-night #c1-shell .c1-badge{border-left-color:#6a90f0}
+
+/* action bar: same keys as the strip */
+.c1-night #c1-shell .c1-ab{background:#0a1030;border-top-color:#4a7fd0}
+.c1-night #c1-shell .c1-abb{background:var(--n-key);color:var(--n-white);border-left-color:rgba(190,225,255,.35);border-right-color:rgba(0,0,0,.6);text-shadow:0 1px 0 rgba(0,0,0,.7)}
+.c1-night #c1-shell .c1-abb:hover{background:var(--n-key-hover)}
+.c1-night #c1-shell .c1-abb:active{background:linear-gradient(#2a4a86,#070c24)}
+.c1-night #c1-shell .c1-abb.on{background:var(--n-key-on);color:#0b2a55;text-shadow:none}
+
+/* page, tabs, panels */
+.c1-night #c1-shell .c1-page{background:linear-gradient(var(--n-page-a),var(--n-page-b));color:var(--c1-ink)}
+.c1-night #c1-shell .c1-tab{color:#0b2a55;border-color:var(--n-edge);background:var(--n-key-on)}
+.c1-night #c1-shell .c1-tab.off{background:linear-gradient(#2a4a86,#101a45);color:var(--n-white)}
+.c1-night #c1-shell .c1-panel{border:2px solid var(--n-edge)}
+.c1-night #c1-shell .c1-bar,.c1-night #c1-shell .c1-bhead{background:#0c1a7c;border-bottom-color:var(--n-line);color:var(--n-text)}
+.c1-night #c1-shell .c1-mpane{border-top-color:var(--n-line)}
+.c1-night #c1-shell .c1-seg button{border-color:#5a7fe0;background:linear-gradient(var(--n-btn-a),var(--n-btn-b));color:var(--n-text)}
+.c1-night #c1-shell .c1-seg button.on{background:var(--n-key-on);border-color:#a8eef4;color:#0b2a55}
+.c1-night #c1-shell .c1-seg button:hover:not(.on){background:#2a44b8}
+
+/* buttons */
+.c1-night #c1-shell .c1-btn,.c1-night .btn,.c1-night .status-btn,.c1-night .modal-content .btn,.c1-night .settings-dialog .btn{
+  background:linear-gradient(var(--n-btn-a),var(--n-btn-b))!important;border-color:#5a7fe0!important;color:var(--n-text)!important;text-shadow:none!important}
+.c1-night #c1-shell .c1-btn:hover,.c1-night .btn:hover,.c1-night .status-btn:hover{background:#2a44b8!important;border-color:#a8c4ff!important}
+.c1-night #c1-shell .c1-btn:active,.c1-night .btn:active,.c1-night .status-btn:active{background:#0a1550!important;border-color:#a8eef4!important}
+.c1-night #c1-shell .c1-btn.pri,.c1-night .btn-primary,.c1-night .modal-content .btn-primary{background:linear-gradient(#3a82e8,#2257c0)!important;border-color:#8cb4ff!important;color:#fff!important}
+.c1-night .btn-danger,.c1-night .modal-content .btn-danger{background:linear-gradient(#b8443c,#842a24)!important;border-color:#4a1612!important;color:#fff!important}
+.c1-night .modal-content .btn-share{background:linear-gradient(#2a6aa0,#1d4a78)!important;border-color:#6aa0d8!important;color:#e0f0ff!important}
+.c1-night #c1-shell .c1-call{background:linear-gradient(#2a8a3b,#1c6a2a);border-color:#5ac26a;color:#fff}
+
+/* tables and rows */
+.c1-night #c1-shell .c1-thead,.c1-night table thead th,.c1-night .roster-table .roster-header{background:linear-gradient(#1a30a8,#0e1c78)!important;color:var(--n-white)!important;border-bottom-color:var(--n-line)!important}
+.c1-night #c1-shell .c1-thead>div{border-right-color:var(--n-line)}
+.c1-night #c1-shell .c1-tbody,.c1-night #c1-shell .c1-list{background:var(--c1-panel);border-color:var(--n-line)}
+.c1-night #c1-shell .c1-r,.c1-night #c1-shell .c1-msg,.c1-night #c1-shell .c1-m{border-bottom-color:#16289a}
+.c1-night #c1-shell .c1-r:hover,.c1-night #c1-shell .c1-m:hover,.c1-night tr.incident-row:hover td{background:var(--n-row)!important}
+.c1-night #c1-shell .c1-r.sel,.c1-night #c1-shell .c1-r.sel:hover,.c1-night #c1-shell .c1-m.sel,.c1-night #c1-shell .c1-m.sel:hover,
+.c1-night tr.incident-row.selected td,.c1-night tr.incident-row.active td{background:var(--n-sel)!important;color:#fff!important}
+.c1-night #c1-shell .c1-r[data-p="1"]{border-left-color:#ff5a5a}
+.c1-night #c1-shell .c1-r[data-p="2"]{border-left-color:#ffd21a}
+.c1-night #c1-shell .c1-r[data-p="3"]{border-left-color:#3fe05a}
+.c1-night #c1-shell .c1-uc>b{color:#d8ff9a}
+.c1-night #c1-shell .c1-uc>.c1-ns{color:#9ad46a}
+.c1-night #c1-shell .c1-r.sel .c1-uc>b{color:#fff}
+.c1-night #c1-shell .c1-r.sel .c1-uc>.c1-ns{color:#dff6ff}
+.c1-night #c1-shell .c1-fg>label,.c1-night #c1-shell .c1-sub{color:var(--n-text)}
+
+/* inputs, menus */
+.c1-night #c1-shell .c1-in,.c1-night #c1-shell .c1-dd,.c1-night .form-input,.c1-night .callout-interface input[type="text"],.c1-night .callout-interface textarea,.c1-night .callout-interface select,
+.c1-night .modal-content .form-input,.c1-night .modal-content textarea,.c1-night .modal-content input[type="text"],.c1-night .modal-content .dropdown-toggle,
+.c1-night .settings-dialog .dialog-select,.c1-night .settings-dialog select,.c1-night .settings-dialog .settings-theme-toggle{
+  background:var(--n-in)!important;color:#c8ff7a!important;border:1px solid #4a6fd8!important;border-top-color:#2a4fb8!important;box-shadow:none!important;caret-color:#c8ff7a}
+.c1-night #c1-shell .c1-in::placeholder,.c1-night .callout-interface input::placeholder{color:#7a9ae0}
+.c1-night #c1-shell .c1-in:focus,.c1-night .callout-interface input:focus,.c1-night .callout-interface textarea:focus{outline:1px solid #a8eef4;outline-offset:-1px}
+.c1-night #c1-shell .c1-dd svg,.c1-night #c1-shell .c1-cmdd svg path{fill:#c8f98a}
+.c1-night #c1-shell .c1-cmdd{background:linear-gradient(var(--n-btn-a),var(--n-btn-b));border-color:#5a7fe0}
+.c1-night #c1-shell .c1-cmdd:hover{background:#2a44b8}
+.c1-night #c1-shell .c1-menu,.c1-night #c1-shell .c1-tip{background:#030720;color:var(--n-text);border-color:#8cb4ff;box-shadow:2px 2px 8px rgba(0,0,0,.6)}
+.c1-night #c1-shell .c1-menu button:hover{background:var(--n-sel);color:#fff}
+.c1-night #c1-shell .c1-tip-rk{color:var(--c1-soft)}
+
+/* original elements the skin restyles */
+.c1-night .roster-header{background:#0c1a7c!important;color:var(--n-text)!important;border-bottom-color:var(--n-line)!important}
+
+/* dialogs: the title bar keeps its blue */
+.c1-night .modal-overlay{background:rgba(0,0,20,.6)!important}
+.c1-night .modal-content .modal-actions{border-top-color:var(--n-line)!important}
+.c1-night [data-c1d="incident"] .log-entry,.c1-night [data-c1d="incident"] .comment-entry{border-bottom-color:#16289a!important}
+.c1-night .settings-theme-menu{background:#030720!important;border:1px solid #8cb4ff!important}
+.c1-night .settings-theme-item{color:var(--n-text)!important}
+.c1-night .settings-theme-item:hover{background:var(--n-sel)!important;color:#fff!important}

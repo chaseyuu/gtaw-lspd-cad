@@ -31,7 +31,7 @@
     });
     // [menu label key, typeable commands (all languages), original button texts]
     var CMDS = ['cmd.leave', 'cmd.clear'].map(function (k) { return [k, gm('commands', k, 'type'), gm('commands', k, 'btn')]; });
-    var parts = [], badge = null, acts = [], clock = null, clockT = 0, cmdMenu = null;
+    var parts = [], badge = null, themeBtn = null, themeOn = null, acts = [], clock = null, clockT = 0, cmdMenu = null;
 
     function byText(scope, sel, texts) {
       return [].filter.call(scope.querySelectorAll(sel), function (b) { return texts.indexOf(norm(T(b))) >= 0; })[0] || null;
@@ -110,8 +110,10 @@
       login = h('div', 'c1-login'); login.innerHTML = '<b>P</b><i></i>';
       var mail = h('button', 'c1-mail'); mail.type = 'button'; mail.innerHTML = icon('mailstar', '0 0 20 16') + '<span>' + $t('info.msgs') + '</span><em></em>';
       mail.addEventListener('click', press('nav-msgs')); strip['nav-msgs'] = mail;
+      themeBtn = h('button', 'c1-mail c1-theme'); themeBtn.type = 'button'; themeBtn.setAttribute('aria-label', $t('info.theme')); themeBtn.title = $t('info.theme');
+      themeBtn.addEventListener('click', function (e) { if (e.isTrusted) C1.setPref('night', C1.pref('night') === '1' ? '0' : '1'); });
       badge = h('div', 'c1-badge');
-      info.appendChild(who); info.appendChild(login); info.appendChild(mail); info.appendChild(badge);
+      info.appendChild(who); info.appendChild(login); info.appendChild(mail); info.appendChild(themeBtn); info.appendChild(badge);
       host.appendChild(info);
 
       incEl = h('div', 'c1-page'); incEl.id = 'c1-pg'; incSig = ''; host.appendChild(incEl);
@@ -151,7 +153,7 @@
     }
     function unmount() {
       if (host && host.parentNode) host.parentNode.removeChild(host);
-      closeDD(true); closeTip(); host = null; incSig = ''; clock = null;
+      closeDD(true); closeTip(); host = null; incSig = ''; clock = null; themeOn = null;
       if (clockT) { clearInterval(clockT); clockT = 0; }
       document.removeEventListener('mousedown', closeMenu, true);
       cls(root, 'c1-shell-on', false); cls(root, 'c1-pg', false);
@@ -680,6 +682,8 @@
       setText(who, $t('info.who', { cs: none ? '' : withSuffix(cs) }));
       var lt = $t(none ? 'info.out' : 'info.in');
       if (login.title !== lt) { login.dataset.on = none ? '0' : '1'; login.title = lt; setText(login.lastChild, lt); }
+      var night = C1.pref('night') === '1';
+      if (themeOn !== night) { themeOn = night; themeBtn.innerHTML = icon(night ? 'moon' : 'sun', '0 0 16 16') + '<span>' + $t(night ? 'info.night' : 'info.day') + '</span>'; }
       var b = q('badge'), bt = b ? T(b) : '', bs = badgeState(bt);
       var bl = badgeLabel(bt); if (badge.textContent !== bl) badge.textContent = bl;
       if (badge.getAttribute('data-s') !== bs) badge.setAttribute('data-s', bs);

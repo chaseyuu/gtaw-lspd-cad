@@ -20,7 +20,7 @@ const clock=(await who('2A3','auto','1')).slice(-3);ok(clock==='-W2'||clock==='-
 ok(await who('2G5','auto','1')==='2G5-W5'&&await who('14GL2','auto','1')==='14GL2-W5','G and GL are watch 5');
 ok(await who('3FB1','auto','1')==='3FB1-W6'&&await who('28FBL7','auto','1')==='28FBL7-W6','FB and FBL are watch 6');
 ok(await who('1K9','auto','1')==='1K9'&&await who('AIR1','auto','1')==='AIR1'&&await who('29A1','auto','1')==='29A1'&&await who('0A1','auto','1')==='0A1','no suffix for K, AIR or divisions outside 1-28');
-ok(await who('5S2','auto','1').startsWith('5S2-W')&&await who('7SL1','auto','1').startsWith('7SL1-W'),'S and SL get a suffix');
+ok((await who('5S2','auto','1')).startsWith('5S2-W')&&(await who('7SL1','auto','1')).startsWith('7SL1-W'),'S and SL get a suffix');
 ok(await who('12XL4','4','1')==='12XL4-W4'&&await who('2G5','7','1')==='2G5-W7','a watch picked in settings wins');
 ok(await who('1K9','4','1')==='1K9','a picked watch still skips K units');
 ok(await who('2A3','4','0')==='2A3','suffix off');
@@ -28,6 +28,15 @@ ok(await who('2A3-W3','2','1')==='2A3-W3','an existing suffix is kept');
 await who('2A3-W3','auto','1');}
 ok(await p.evaluate(()=>document.querySelector('#c1-shell .c1-fk.on span')?.textContent)==='Müsait','status Müsait marked on');
 await p.screenshot({path:path.join(__dirname,'shell-home.png')});
+const txt0=sel=>p.evaluate(s=>document.querySelector(s).textContent.trim(),sel);
+// day / night switch in the info row
+{const night=()=>p.evaluate(()=>document.querySelector('.c1-on').classList.contains('c1-night'));
+ok(!(await night())&&(await txt0('#c1-shell .c1-theme'))==='Gündüz','day mode by default, button says Gündüz');
+await p.click('#c1-shell .c1-theme');await p.waitForTimeout(300);
+ok((await night())&&(await txt0('#c1-shell .c1-theme'))==='Gece'&&await p.evaluate(()=>localStorage.getItem('c1.night'))==='1','click switches to night, button says Gece, choice kept');
+await p.click('#c1-shell .c1-theme');await p.waitForTimeout(300);
+ok(!(await night())&&(await txt0('#c1-shell .c1-theme'))==='Gündüz'&&await p.evaluate(()=>localStorage.getItem('c1.night'))==='0','click again switches back to day');}
+
 // open Calls through our strip -> original tab button is pressed
 await p.click('#c1-shell .c1-fk:nth-child(2)');await p.waitForTimeout(400);
 ok(await p.evaluate(()=>document.querySelector('.pcad-root').classList.contains('c1-pg')),'incidents view active');

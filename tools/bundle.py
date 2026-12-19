@@ -41,6 +41,6 @@ for name, ranges in FONTS:
         data = base64.b64encode(f.read()).decode()
     faces += ("@font-face{font-family:'C1 Arimo';font-style:normal;font-weight:400 700;font-display:block;"
               "src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}\n" % (data, ranges))
-css = faces + '\n'.join(read('web', 'view', n) for n in ('skin.css', 'shell.css', 'dialogs.css'))
+css = faces + '\n'.join(read('web', 'view', n) for n in ('skin.css', 'shell.css', 'dialogs.css', 'night.css'))
 with open(os.path.join(out, 'c1.css'), 'w', encoding='utf-8') as f:
     f.write(css)

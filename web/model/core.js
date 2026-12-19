@@ -242,8 +242,8 @@
     [gx('det.time', '^'), 'det.f.time'], [gx('det.status', '^'), 'det.f.status'], [gx('inc.loc', '^'), 'det.f.loc'], [gx('inc.desc', '^'), 'det.f.desc'] ] };
   var SETTINGS_EN = { sel: '.dialog-header span, .dialog-label', map: [
     [gx('set.title', '^'), 'set.title'], [gx('set.size', '^'), 'set.size'], [gx('set.theme', '^'), 'set.theme'] ] };
-  /* Preferences kept in the page's storage: the watch suffix on or off, and the user's own watch. */
-  var PREF = { wtag: '1', watch: 'auto' };
+  /* Preferences kept in the page's storage: the watch suffix on or off, the user's own watch, and day or night. */
+  var PREF = { wtag: '1', watch: 'auto', night: '0' };
   Object.keys(PREF).forEach(function (k) { try { var v = localStorage.getItem('c1.' + k); if (v != null) PREF[k] = v; } catch (e) {} });
   C1.pref = function (k) { return PREF[k]; };
   C1.setPref = function (k, v) {
@@ -349,7 +349,7 @@
     }
     rootEl = q('root') || (q('ui') && q('ui').parentElement);
     if (!c.ok) { cls(rootEl, 'c1-on', false); if (C1.shell) C1.shell.unmount(); return c; }
-    cls(rootEl, 'c1-on', true);
+    cls(rootEl, 'c1-on', true); cls(rootEl, 'c1-night', PREF.night === '1');
     dialogs(); settingsRows();
     contentEl = q('content');
     if (C1.mode === 'shell' && C1.shell) C1.shell.refresh(rootEl);
@@ -430,7 +430,7 @@
     if (timer) { clearTimeout(timer); timer = 0; }
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (C1.shell) C1.shell.unmount();
-    if (rootEl) rootEl.classList.remove('c1-on');
+    if (rootEl) rootEl.classList.remove('c1-on', 'c1-night');
     tagged.forEach(function (el) { el.removeAttribute('data-c1'); });
     [].forEach.call(document.querySelectorAll('[data-c1set]'), function (el) { el.parentNode.removeChild(el); });
     [].forEach.call(document.querySelectorAll('[data-c1l],[data-c1d],[data-c1w],[data-c1log],[data-c1x],[data-c1^="m-"]'), function (el) {

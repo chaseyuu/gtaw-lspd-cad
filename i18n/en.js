@@ -45,6 +45,9 @@
     'info.in': 'Logged In',
     'info.out': 'Not Logged In',
     'info.msgs': 'Messages',
+    'info.day': 'Day',
+    'info.night': 'Night',
+    'info.theme': 'Switch between day and night',
     'badge': 'Status: {s}',
 
     /* My Unit */

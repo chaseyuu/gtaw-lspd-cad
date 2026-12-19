@@ -37,6 +37,7 @@
 #c1-shell .c1-mail{display:flex;align-items:center;gap:4px;height:22px;padding:0 6px;border:1px solid transparent;background:none;font-weight:700;font-size:11px;color:#0b2a55}
 #c1-shell .c1-mail svg{width:20px;height:16px}
 #c1-shell .c1-mail em{font-style:normal;font-weight:400}
+#c1-shell .c1-theme svg{width:16px;height:16px}
 #c1-shell .c1-mail:hover{border-color:#7f9fcb;background:linear-gradient(#f6fbff,#c9defa)}
 #c1-shell .c1-mail:active{background:linear-gradient(#9dbfea,#cfe0f8)}
 #c1-shell .c1-mail[aria-current="page"]{border-color:#7f9fcb;background:linear-gradient(#effcff,#a6e0f3)}

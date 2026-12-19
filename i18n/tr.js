@@ -45,6 +45,9 @@
     'info.in': 'Giriş Yapıldı',
     'info.out': 'Giriş Yapılmadı',
     'info.msgs': 'Mesajlar',
+    'info.day': 'Gündüz',
+    'info.night': 'Gece',
+    'info.theme': 'Gündüz ve gece arasında geçiş yap',
     'badge': 'Durum: {s}',
 
     /* My Unit */
