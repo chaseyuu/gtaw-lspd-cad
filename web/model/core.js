@@ -8,7 +8,7 @@
   var prev = window.__c1;
   if (prev && prev.uninstall) { try { prev.uninstall('replace'); } catch (e) {} }
 
-  var C1 = window.__c1 = { version: '1.0.0', mode: O.mode || 'skin' };
+  var C1 = window.__c1 = { version: '1.1.0', mode: O.mode || 'skin' };
   var Q = [];
 
   /* ---- language packs (i18n/), inlined at build time. English is the default. ---- */
