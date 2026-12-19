@@ -514,7 +514,8 @@
       var tab = tabEl('bolo-tab'); if (!tab) return;
       var ta = tab.querySelector('textarea'), send = [].filter.call(tab.querySelectorAll('button.btn'), function (b) { return !b.closest('#bolo-history'); })[0];
       var list = tab.querySelector('#bolo-list'), items = list ? [].map.call(list.children, T).filter(function (t) { return t && !gx('bolo.empty', '^', 'i').test(t); }) : [];
-      if (!begin(items.join('^'))) return;
+      // An empty list gives an empty signature, which looks like "already drawn"; the prefix keeps the form showing.
+      if (!begin('bolo|' + items.join('^'))) return;
       var panel = head($t('bolo.title')), body = h('div', 'c1-pbody');
       var fg = h('div', 'c1-fg'); fg.appendChild(h('label', null, $t('bolo.msg')));
       var mine = h('textarea', 'c1-in'); mine.rows = 4; if (ta) mine.value = ta.value; if (ta) mine.addEventListener('input', function (e) { if (e.isTrusted) bridge.set(ta, mine.value, e); });

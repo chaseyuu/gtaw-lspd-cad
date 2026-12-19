@@ -42,6 +42,10 @@ ok((await txt('#c1-pg .c1-msg'))[0].includes('Siyah Sultan'),'Bildiriler: list f
 await p.fill('#c1-pg textarea','Test');ok(await p.evaluate(()=>document.querySelector('#bolo-tab textarea').value)==='Test','Bildiriler: text written to the original textarea');
 await p.click('#c1-pg .c1-btn.pri');ok(await p.evaluate(()=>window.__bsend)===1,'Bildiriler: send presses the original button');
 await shot(p,'bolo');
+// nobody has broadcast yet: the page must still offer the form
+await go(1);await p.evaluate(()=>{const t=(window.__store&&__store['bolo-tab'])||document.getElementById('bolo-tab');t.querySelector('#bolo-list').innerHTML=''});await go(4);
+ok(await p.evaluate(()=>!!document.querySelector('#c1-pg textarea')&&!!document.querySelector('#c1-pg .c1-btn.pri')),'Bildiriler: no broadcasts yet, the form is still there');
+ok((await txt('#c1-pg .c1-empty')).length===1,'Bildiriler: no broadcasts yet, the empty note is shown');
 // DMV
 await go(5);
 ok((await txt('#c1-pg .c1-r'))[0].includes('12ABC345'),'DMV: rows from original');
