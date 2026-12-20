@@ -20,6 +20,12 @@ ok(m.bs.every(x=>x.h<=26),'footer buttons are dialog size ('+m.bs.map(x=>x.h).jo
 const order=m.bs.slice().sort((a,c)=>a.x-c.x).map(x=>x.l.replace(/"/g,'')).join(' | ');
 ok(order==='Paylaş | Çağrıya Müdahale Et | Haritada İşaretle | Çağrıyı Kapat','footer order and labels: '+order);
 ok(m.secs.join()==='"Çağrı Kaydı","Yorumlar"'&&m.add==='"Ekle"','sections Çağrı Kaydı / Yorumlar, Ekle button');
+// night mode: no light panel is left in the incident window
+await p.evaluate(()=>__c1.setPref('night','1'));await p.waitForTimeout(300);
+{const light=await p.evaluate(()=>{const lum=c=>{const v=c.match(/[\d.]+/g);return v&&(v.length<4||+v[3]>.5)?(.299*v[0]+.587*v[1]+.114*v[2])/255:0};
+  return [...document.querySelectorAll('[data-c1d="incident"] *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>6&&r.height>6&&lum(getComputedStyle(e).backgroundColor)>.6}).map(e=>e.className||e.tagName)});
+ok(light.length===0,'night mode: incident window has no light panels ('+light.slice(0,4).join(',')+')');}
+await p.evaluate(()=>__c1.setPref('night','0'));await p.waitForTimeout(300);
 ok(m.wide===1,'Birimler spans both columns');
 const x=await p.evaluate(()=>{const c=document.querySelector('[data-c1d="incident"]'),g=(s,pe)=>getComputedStyle(c.querySelector(s),pe||null);
   return {loc:g('[data-c1="m-loc"]','::before').content,cnt:g('.comment-count').display,log:g('[data-c1log]','::before').content,t:g('[data-c1log]','::after').content,
