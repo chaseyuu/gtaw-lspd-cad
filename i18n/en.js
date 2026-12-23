@@ -107,6 +107,8 @@
     'det.log': 'Call Log',
     'det.comments': 'Comments',
     'det.add': 'Add',
+    'hud.title': 'Active Incident', 'hud.loc': 'Location', 'hud.desc': 'Description', 'hud.units': 'Units',
+    'hud.comments': 'Comments', 'hud.more': '▼ More', 'hud.less': '▲ Less',
     'det.opened': 'Call opened.',
     'det.closed': 'Call closed.',
     'det.share': 'Share',

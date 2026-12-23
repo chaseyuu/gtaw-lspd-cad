@@ -107,6 +107,8 @@
     'det.log': 'Çağrı Kaydı',
     'det.comments': 'Yorumlar',
     'det.add': 'Ekle',
+    'hud.title': 'Aktif Çağrı', 'hud.loc': 'Konum', 'hud.desc': 'Açıklama', 'hud.units': 'Birimler',
+    'hud.comments': 'Yorumlar', 'hud.more': '▼ Devamı', 'hud.less': '▲ Gizle',
     'det.opened': 'Çağrı açıldı.',
     'det.closed': 'Çağrı kapatıldı.',
     'det.share': 'Paylaş',

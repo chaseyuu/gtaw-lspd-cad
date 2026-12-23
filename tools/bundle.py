@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Bundles the page-side code into build/web/c1.js and build/web/c1.css.
 
-c1.js  = web/model/core.js + web/view/shell.js + web/view/icons.svg + i18n/{tr,en}.js
-c1.css = embedded Arimo font + web/view/{skin,shell,dialogs}.css
+c1.js  = web/model/core.js + web/view/{shell,callhud}.js + web/view/icons.svg + i18n/{tr,en}.js
+c1.css = embedded Arimo font + web/view/{skin,shell,dialogs,night,callhud}.css
 """
 import base64, json, os
 
@@ -21,7 +21,8 @@ lang = ''.join(read('i18n', name) for name in ('tr.js', 'en.js'))
 js = (read('web', 'model', 'core.js')
       .replace('/*@LANG@*/', lang)
       .replace('/*@ICONS@*/', 'var ICONS = ' + json.dumps(read('web', 'view', 'icons.svg')) + ';')
-      .replace('/*@SHELL@*/', read('web', 'view', 'shell.js')))
+      .replace('/*@SHELL@*/', read('web', 'view', 'shell.js'))
+      .replace('/*@HUD@*/', read('web', 'view', 'callhud.js')))
 with open(os.path.join(out, 'c1.js'), 'w', encoding='utf-8') as f:
     f.write(js)
 
@@ -41,6 +42,6 @@ for name, ranges in FONTS:
         data = base64.b64encode(f.read()).decode()
     faces += ("@font-face{font-family:'C1 Arimo';font-style:normal;font-weight:400 700;font-display:block;"
               "src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}\n" % (data, ranges))
-css = faces + '\n'.join(read('web', 'view', n) for n in ('skin.css', 'shell.css', 'dialogs.css', 'night.css'))
+css = faces + '\n'.join(read('web', 'view', n) for n in ('skin.css', 'shell.css', 'dialogs.css', 'night.css', 'callhud.css'))
 with open(os.path.join(out, 'c1.css'), 'w', encoding='utf-8') as f:
     f.write(css)

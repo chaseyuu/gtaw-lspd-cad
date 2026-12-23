@@ -8,7 +8,7 @@
   var prev = window.__c1;
   if (prev && prev.uninstall) { try { prev.uninstall('replace'); } catch (e) {} }
 
-  var C1 = window.__c1 = { version: '1.1.0', mode: O.mode || 'skin' };
+  var C1 = window.__c1 = { version: '1.2.0', mode: O.mode || 'skin' };
   var Q = [];
 
   /* ---- language packs (i18n/), inlined at build time. English is the default. ---- */
@@ -250,6 +250,7 @@
     if (!(k in PREF) || PREF[k] === v) return;
     PREF[k] = v; try { localStorage.setItem('c1.' + k, v); } catch (e) {}
     dirty = true; schedule();
+    C1.hud.refresh();
   };
 
   /* Rows added to the original settings window; re-added whenever React redraws it. */
@@ -382,6 +383,7 @@
     if (!LT[l] || l === LANG) return;
     LANG = l; try { localStorage.setItem('c1.lang', l); } catch (e) {}
     if (C1.shell && C1.shell.relang) C1.shell.relang();
+    C1.hud.refresh();
     dirty = true;
     try { run(); } catch (e) { emit('error', String(e)); }
   };
@@ -420,6 +422,7 @@
         mo.observe(document.body, { childList: true, subtree: true });
       }
       watchRoot();
+      C1.hud.start();
       return c.ok ? 'ok' : 'compat:' + c.missing.join(',');
     } catch (e) { emit('error', String(e)); return 'error:' + e; }
   };
@@ -430,6 +433,7 @@
     if (timer) { clearTimeout(timer); timer = 0; }
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (C1.shell) C1.shell.unmount();
+    C1.hud.stop();
     if (rootEl) rootEl.classList.remove('c1-on', 'c1-night');
     tagged.forEach(function (el) { el.removeAttribute('data-c1'); });
     [].forEach.call(document.querySelectorAll('[data-c1set]'), function (el) { el.parentNode.removeChild(el); });
@@ -444,5 +448,6 @@
   };
 
   /*@SHELL@*/
+  /*@HUD@*/
 
 })();

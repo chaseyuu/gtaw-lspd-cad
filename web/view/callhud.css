@@ -1,0 +1,18 @@
+/* The call box (callhud.js). It sits outside the CAD root, so it is not under .c1-on. No animation, no shadow. */
+.hud-wrapper.c1-hud-on{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transition:none!important}
+.hud-wrapper.c1-hud-on>:not(.c1-hud){display:none!important}
+.c1-hud{background:#fdfcf8;color:#141414;border:1px solid #1b3f7a;font:12px/1.35 'C1 Arimo',Tahoma,sans-serif;text-align:left;overflow-wrap:anywhere}
+.c1-hud .c1-hud-head{display:flex;align-items:center;min-height:24px;padding-left:8px;background:#2455a6;color:#fff;font-weight:700}
+.c1-hud .c1-hud-title{flex:1;min-width:0}
+.c1-hud .c1-hud-btn{align-self:stretch;width:24px;margin-left:1px;padding:0;border:0;background:#3f6fbe;color:#fff;font:700 13px/1 'C1 Arimo',Tahoma,sans-serif;cursor:pointer}
+.c1-hud .c1-hud-x{background:#b5432c}
+.c1-hud .c1-hud-body{padding:6px 8px}
+.hud-wrapper.minimized .c1-hud-body{display:none}
+.c1-hud .c1-hud-k{font-weight:700}
+.c1-hud hr{margin:6px 0;border:0;border-top:1px solid #a9b3c1}
+.c1-hud .c1-hud-clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.c1-hud .c1-hud-more{display:block;padding:0;border:0;background:none;color:#2455a6;font:700 11px/1.6 'C1 Arimo',Tahoma,sans-serif;cursor:pointer}
+.c1-hud.c1-hud-night{background:#030720;color:#b4f56c;border-color:#3a5fd0}
+.c1-hud.c1-hud-night .c1-hud-k{color:#eaffd2}
+.c1-hud.c1-hud-night hr{border-top-color:#3a5fd0}
+.c1-hud.c1-hud-night .c1-hud-more{color:#8fb4ff}
