@@ -5,7 +5,7 @@
    * CAD's settings. */
   C1.hud = (function () {
     var LONG = 90;   // about two lines of the box; a longer line can be folded
-    var wrap = null, box = null, watcher = null, timer = 0, last = '', queued = false, opened = {}, call = '';
+    var wrap = null, box = null, watcher = null, on = false, last = '', queued = false, opened = {}, call = '';
 
     function orig(sel) { return [].filter.call(wrap.querySelectorAll(sel), function (n) { return !box.contains(n); }); }
     function clean(n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; }
@@ -106,9 +106,15 @@
     }
 
     return {
-      // The game creates the box when a call arrives, outside the CAD root, so it is looked for on a timer.
-      start: function () { if (!timer) timer = setInterval(find, 300); find(); },
-      stop: function () { if (timer) { clearInterval(timer); timer = 0; } detach(); },
+      start: function () { on = true; find(); },
+      stop: function () { on = false; detach(); },
+      // The game adds the box when a call arrives. Called by the page observer, so ours is in place before the first paint.
+      check: function (recs) {
+        if (!on) return;
+        if (wrap) { if (!wrap.isConnected || box.parentNode !== wrap) find(); return; }
+        for (var i = 0; i < recs.length; i++) for (var a = recs[i].addedNodes, j = 0; j < a.length; j++)
+          if (a[j].nodeType === 1 && (a[j].classList.contains('hud-wrapper') || (a[j].firstElementChild && a[j].querySelector('.hud-wrapper')))) { find(); return; }
+      },
       refresh: function () { render(); }
     };
   })();

@@ -454,6 +454,7 @@
           var r0 = q('root'), any = false;
           // A new, removed or replaced CAD root means a rebuild. Nodes outside the CAD get one contains() test.
           if (r0 !== mo2Root) { any = true; dirty = layoutChanged = true; }
+          C1.hud.check(recs);
           for (var i = 0; i < recs.length; i++) {
             var t = recs[i].target, el = t.nodeType === 1 ? t : t.parentElement;
             if (!el) continue;

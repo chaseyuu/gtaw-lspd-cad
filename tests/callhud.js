@@ -38,6 +38,8 @@ ok(!(await p.evaluate(()=>window.hudClosed)),'a scripted click does nothing');
 await p.evaluate(h=>{document.querySelector('.hud-wrapper').remove();document.body.insertAdjacentHTML('beforeend',h)},HUD);
 await p.waitForTimeout(500);
 ok(await p.locator('.c1-hud').count()===1,'a new call gets a box');
+ok(await p.evaluate(async h=>{document.querySelector('.hud-wrapper').remove();const d=document.createElement('div');d.innerHTML=h;document.body.appendChild(d);
+  return new Promise(r=>requestAnimationFrame(()=>r(!!document.querySelector('.c1-hud'))))},HUD),'the box is in place before the first paint');
 await p.screenshot({path:path.join(__dirname,'callhud.png')});
 await p.evaluate(()=>__c1.uninstall('off'));
 ok(await p.locator('.c1-hud').count()===0&&await p.isVisible('.hud-header'),'uninstall gives the original back');
