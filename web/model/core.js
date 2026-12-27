@@ -94,9 +94,13 @@
   // Change classes only when needed: a redundant write still wakes the observer.
   function cls(el, c, on) { if (el && el.classList.contains(c) !== !!on) el.classList.toggle(c, !!on); }
   C1.cls = cls;
-  // Every 24-hour "HH:MM" in the text → "h:mm AM/PM".
+  // Every 24-hour "HH:MM" in the text → "h:mm AM/PM", and the month in "11/ARA 23:04" in the chosen language.
+  var MONTHS = {};
+  Object.keys(LT).forEach(function (k) { (LT[k]['gen.months'] || '').split(' ').forEach(function (m, i) { MONTHS[m] = i; }); });
   function ampm(t) {
-    return String(t || '').replace(/\b([01]?\d|2[0-3]):([0-5]\d)(?!\s*[AP]M)\b/gi, function (_, h, m) {
+    return String(t || '').replace(/\b(\d{1,2}\/)([^\s\d\/]{3})(?=\s+\d{1,2}:\d{2})/g, function (all, d, m) {
+      return m in MONTHS ? d + LT[LANG]['gen.months'].split(' ')[MONTHS[m]] : all;
+    }).replace(/\b([01]?\d|2[0-3]):([0-5]\d)(?!\s*[AP]M)\b/gi, function (_, h, m) {
       h = +h; return (h % 12 || 12) + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM');
     });
   }
@@ -216,21 +220,35 @@
   /* ---- dialogs: parts of the original windows are tagged by their text; styling is in dialogs.css and labels
     * change through data-c1l. ---- */
   function setA(el, a, v) { if (el && el.getAttribute(a) !== v) el.setAttribute(a, v); }
+  // A placeholder or tooltip on a game control. The game's own is kept in data-c1o-<name> for uninstall.
+  function setTip(el, a, v) {
+    if (!el || el.getAttribute(a) === v) return;
+    if (!el.hasAttribute('data-c1o-' + a)) el.setAttribute('data-c1o-' + a, el.getAttribute(a) || '');
+    el.setAttribute(a, v);
+  }
+  // A value shown under another text; none when it needs no change.
+  function setL(el, v) { if (v !== el.textContent.trim()) setA(el, 'data-c1l', v); else if (el.hasAttribute('data-c1l')) el.removeAttribute('data-c1l'); }
+  C1.none = function (s) { return LANG !== 'tr' && gx('none').test(norm(s)) ? t('calls.nounit') : s; };
+  function prioName(s) {
+    var n = norm(s), k = gx('prio.high', '^').test(n) ? 1 : gx('prio.mid', '^').test(n) ? 2 : gx('prio.low', '^').test(n) ? 3 : 0;
+    return k && LANG !== 'tr' ? t('inc.p' + k).replace(/^\d\s*-\s*/, '') : s;
+  }
   var FOOT = [
     [gx('f.share'), 'm-share', 'det.share'], [gx('f.resp'), 'm-resp', 'det.resp'],
-    [gx('f.map'), 'm-map', 'det.map'], [gx('f.close'), 'm-end', 'det.close']
+    [gx('f.map'), 'm-map', 'det.map'], [gx('f.close'), 'm-end', 'det.close'],
+    [gx('f.assign'), 'm-assign', 'det.assign']
   ];
-  /* In another language, known game labels show the pack's wording (data-c1l). data-c1e keeps the original text
-    * for matching and for switching back. */
+  /* In another language, known game labels show the pack's wording (data-c1l). data-c1e marks them, for
+    * switching back. The element's own text stays the game's, so a dropdown that shows another choice is matched again. */
   function enLabels(scope, table) {
     var els = scope.querySelectorAll(table.sel);
     for (var i = 0; i < els.length; i++) {
       var el = els[i], kept = el.getAttribute('data-c1e');
       if (kept == null && el.children.length) continue;
-      var key = null, tx = norm(kept != null ? kept : el.textContent);
+      var key = null, tx = norm(el.textContent);
       for (var k = 0; k < table.map.length; k++) if (table.map[k][0].test(tx)) { key = table.map[k][1]; break; }
       if (LANG === 'tr' || !key) { if (kept != null) { el.removeAttribute('data-c1e'); el.removeAttribute('data-c1l'); } continue; }
-      if (kept == null) el.setAttribute('data-c1e', el.textContent.replace(/\s+/g, ' ').trim());
+      if (kept == null) el.setAttribute('data-c1e', '');
       setA(el, 'data-c1l', t(key));
     }
   }
@@ -240,8 +258,10 @@
   var DETAIL_EN = { sel: '.detail-label', map: [
     [gx('inc.prio', '^'), 'det.f.prio'], [gx('det.no', '^'), 'det.f.no'], [gx('det.caller', '^'), 'det.f.caller'],
     [gx('det.time', '^'), 'det.f.time'], [gx('det.status', '^'), 'det.f.status'], [gx('inc.loc', '^'), 'det.f.loc'], [gx('inc.desc', '^'), 'det.f.desc'] ] };
-  var SETTINGS_EN = { sel: '.dialog-header span, .dialog-label', map: [
-    [gx('set.title', '^'), 'set.title'], [gx('set.size', '^'), 'set.size'], [gx('set.theme', '^'), 'set.theme'] ] };
+  var SETTINGS_EN = { sel: '.dialog-header span, .dialog-label, .settings-theme-toggle > span:first-child, .settings-theme-item', map: [
+    [gx('set.title', '^'), 'set.title'], [gx('set.size', '^'), 'set.size'], [gx('set.theme', '^'), 'set.theme'],
+    [gx('th.default', '^'), 'set.th.default'], [gx('th.mpd', '^'), 'set.th.mpd'], [gx('th.msd', '^'), 'set.th.msd'],
+    [gx('th.modern', '^'), 'set.th.modern'], [gx('th.dark', '^'), 'set.th.dark'] ] };
   /* Preferences kept in the page's storage: the watch suffix on or off, the user's own watch, and day or night. */
   var PREF = { wtag: '1', watch: 'auto', night: '0' };
   Object.keys(PREF).forEach(function (k) { try { var v = localStorage.getItem('c1.' + k); if (v != null) PREF[k] = v; } catch (e) {} });
@@ -291,6 +311,9 @@
         if (h3) setA(h3, 'data-c1l', t('inc.title'));
         var pb = m.querySelector('.modal-actions .btn-primary'); if (pb) setA(pb, 'data-c1l', t('inc.ok'));
         enLabels(m, CREATE_EN);
+        setTip(m.querySelector('textarea'), 'placeholder', t('inc.desc.ph'));
+        var li = m.querySelector('input[type="text"]'); setTip(li, 'placeholder', t('inc.loc.ph'));
+        setTip(li && li.parentNode.querySelector('button'), 'title', t('my.getloc'));
       } else if (m.classList.contains('incident-modal-content') || (m.parentNode && m.parentNode.classList.contains('incident-modal'))) {
         setA(m, 'data-c1d', 'incident');
         var hn = h3 && (h3.textContent.match(/#\s*([A-Z]{0,3}\d+)/) || [])[1];
@@ -306,28 +329,31 @@
         // "------ INCIDENT OPENED: 11/DEC 23:04 ------" -> "Call opened." + time
         [].forEach.call(m.querySelectorAll('.incident-log-section *'), function (el) {
           if (el.children.length) return;
-          var mm = el.textContent.match(new RegExp('^\\s*-*\\s*(?:' + gs('log.subject') + ')\\s+(?:' + gs('log.verb') + ')\\s*:?\\s*(.*?)\\s*-*\\s*$', 'i'));
-          if (mm) { setA(el, 'data-c1log', t('det.opened')); setA(el, 'data-c1t', ampm(mm[1] || '')); }
+          var mm = el.textContent.match(new RegExp('^\\s*-*\\s*(?:' + gs('log.subject') + ')\\s+(?:(' + gs('log.closed') + ')|' + gs('log.verb') + ')\\s*:?\\s*(.*?)\\s*-*\\s*$', 'i'));
+          if (mm) { setA(el, 'data-c1log', t(mm[1] ? 'det.closed' : 'det.opened')); setA(el, 'data-c1t', ampm(mm[2] || '')); }
         });
         var bs = m.querySelectorAll('.modal-actions button');
         for (var k = 0; k < bs.length; k++) {
           var tx = norm(bs[k].textContent);
-          for (var f = 0; f < FOOT.length; f++) if (FOOT[f][0].test(tx)) { setA(bs[k], 'data-c1', FOOT[f][1]); setA(bs[k], 'data-c1l', t(FOOT[f][2])); break; }
+          for (var f = 0; f < FOOT.length; f++) if (FOOT[f][0].test(tx)) { setA(bs[k], 'data-c1', FOOT[f][1]); setA(bs[k], 'data-c1l', t(FOOT[f][2])); if (bs[k].title) setTip(bs[k], 'title', t(FOOT[f][2])); break; }
         }
         [].forEach.call(m.querySelectorAll('.incident-comments-content > *'), function (el) {
           if (!el.classList.contains('comment-entry') && gx('comments.none', '^', 'i').test(el.textContent.trim())) setA(el, 'data-c1l', t('gen.none'));
         });
         [].forEach.call(m.querySelectorAll('.comment-time, .log-time:not([data-c1log])'), function (el) {
-          if (el.children.length) return; var a3 = ampm(el.textContent.trim()); if (a3 !== el.textContent.trim()) setA(el, 'data-c1l', a3);
+          if (!el.children.length) setL(el, ampm(el.textContent.trim()));
         });
         var add = m.querySelector('.comment-input-area button'); if (add) setA(add, 'data-c1l', t('det.add'));
+        setTip(m.querySelector('.comment-input-area textarea'), 'placeholder', t('det.add.ph'));
         var items = m.querySelectorAll('.detail-item');
         for (k = 0; k < items.length; k++) {
           var lb = items[k].querySelector('.detail-label');
           if (lb && WIDE.test(norm(lb.textContent))) setA(items[k], 'data-c1w', '1');
           if (lb && gx('det.units', '^').test(norm(lb.textContent))) setA(lb, 'data-c1l', t('det.f.units'));
           var vv = items[k].querySelector('.detail-value');
-          if (vv && !vv.children.length) { var a2 = ampm(vv.textContent.trim()); if (a2 !== vv.textContent.trim()) setA(vv, 'data-c1l', a2); }
+          var isPrio = lb && gx('inc.prio', '^').test(norm(lb.textContent));
+          if (isPrio && vv && vv.children.length) vv = vv.querySelector('.priority-badge') || vv;
+          if (vv && !vv.children.length) { var tv = vv.textContent.trim(); setL(vv, isPrio ? prioName(tv) : C1.none(ampm(tv))); }
         }
         // section headings: the first text element of the section
         [['.incident-log-section', t('det.log')], ['.incident-comments-section', t('det.comments')]].forEach(function (sx) {
@@ -442,6 +468,9 @@
       if (/^m-/.test(el.getAttribute('data-c1') || '')) el.removeAttribute('data-c1');
     });
     tagged = [];
+    ['placeholder', 'title'].forEach(function (a) {
+      [].forEach.call(document.querySelectorAll('[data-c1o-' + a + ']'), function (el) { el.setAttribute(a, el.getAttribute('data-c1o-' + a)); el.removeAttribute('data-c1o-' + a); });
+    });
     if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);
     styleEl = null;
     emit('uninstalled', why || '');

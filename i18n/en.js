@@ -82,6 +82,7 @@
     'calls.none.active': 'No active calls',
     'calls.none.done': 'No completed calls',
     'calls.nounit': 'None',
+    'calls.closer': 'Closed By',
     'calls.respond': 'Respond',
 
     /* Call detail */
@@ -117,6 +118,8 @@
     'det.resp': 'Respond to Call',
     'det.map': 'Mark on Map',
     'det.close': 'Close Call',
+    'det.assign': 'Assign Unit',
+    'det.add.ph': 'Add a comment to this call...',
 
     /* New incident */
     'inc.title': 'New Incident',
@@ -124,6 +127,8 @@
     'inc.loc': 'Location',
     'inc.prio': 'Priority',
     'inc.prio.ph': 'Select priority',
+    'inc.desc.ph': 'Describe the incident...',
+    'inc.loc.ph': 'Enter the location...',
     'inc.p1': '1 - High',
     'inc.p2': '2 - Medium',
     'inc.p3': '3 - Low',
@@ -188,6 +193,11 @@
     'set.title': 'Settings',
     'set.size': 'Size',
     'set.theme': 'Theme',
+    'set.th.default': 'Default',
+    'set.th.dark': 'Dark',
+    'set.th.modern': 'Modern Dark',
+    'set.th.mpd': 'Modern Dark (LSPD)',
+    'set.th.msd': 'Modern Dark (LSSD)',
     'set.light': 'Light',
     'set.dark': 'Dark (soon)',
     'set.lang': 'Language',
@@ -206,6 +216,7 @@
     /* General */
     'gen.none': 'None.',
     'gen.clear': 'Clear',
+    'gen.months': 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC',
     'gen.taskbar': 'Taskbar',
 
     /* What the game's own CAD prints in English (see the note in tr.js). */
@@ -222,12 +233,13 @@
         'cmd.clear': { type: ['clear', 'clear callsign', 'clear call sign'], btn: ['clear callsign', 'clear call sign'] }
       },
       patterns: {
-        'f.share': 'share', 'f.resp': 'respond', 'f.map': 'map|waypoint|gps', 'f.close': 'close',
+        'f.share': 'share', 'f.resp': 'respond', 'f.map': 'map|waypoint|gps', 'f.close': 'close', 'f.assign': '^assign unit',
         'inc.desc': 'description', 'inc.loc': 'location', 'inc.prio.ph': 'select priority', 'inc.prio': 'priority', 'inc.cancel': 'cancel',
         'det.no': '(?:call|incident) (?:no|number|#)', 'det.caller': 'caller', 'det.time': 'time', 'det.status': 'status',
         'set.title': 'settings', 'set.size': 'size|scale', 'set.theme': 'theme',
+        'th.default': 'default', 'th.mpd': 'modern dark \\(lspd', 'th.msd': 'modern dark \\(lssd', 'th.modern': 'modern dark$', 'th.dark': 'dark$',
         'wide': 'location|description|units|responding',
-        'log.subject': 'incident', 'log.verb': 'opened|created',
+        'log.subject': 'incident', 'log.verb': 'opened|created', 'log.closed': 'closed', 'status.call': 'responding to', 'none': '^none$',
         'comments.none': 'no comments', 'det.units': 'responding units',
         'badge.unavail': 'unavailable', 'badge.go': 'responding', 'badge.backup': 'backup', 'badge.code': 'code',
         'prio.high': 'high', 'prio.mid': 'medium', 'prio.low': 'low',

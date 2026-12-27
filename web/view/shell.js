@@ -242,11 +242,13 @@
         bar.appendChild(seg); bar.appendChild(h('span', 'c1-grow')); bar.appendChild(mk);
         panel.appendChild(bar);
         var hd = h('div', 'c1-row c1-thead');
-        ['calls.no', 'calls.time', 'calls.caller', 'calls.status', 'calls.loc', 'calls.units', ''].forEach(function (k) { hd.appendChild(h('div', null, k && $t(k))); });
+        var last;
+        ['calls.no', 'calls.time', 'calls.caller', 'calls.status', 'calls.loc', 'calls.units', ''].forEach(function (k) { var c = hd.appendChild(h('div', null, k && $t(k))); if (k === 'calls.units') last = c; });
         panel.appendChild(hd);
         var body = h('div', 'c1-tbody'); panel.appendChild(body); incEl.appendChild(panel);
-        incV = { body: body, rows: {}, empty: null, tb: tb, fb: fb };
+        incV = { body: body, last: last, rows: {}, empty: null, tb: tb, fb: fb };
       }
+      setText(incV.last, $t(ti === 1 ? 'calls.closer' : 'calls.units'));   // completed calls list who closed them
       incV.tb.forEach(function (b, n) { cls(b, 'off', n !== ti); });
       incV.fb.forEach(function (b, n) { cls(b, 'on', n === fi); });
       syncRows(incV, data, function (d) { return d.no || '#' + d.i; },
@@ -257,7 +259,7 @@
           [d.no, d.time, d.caller].forEach(function (t) { var c = h('div', null, t); c.title = t; r.appendChild(c); });
           var ds = h('div', null, d.desc.length > 14 ? d.desc.slice(0, 14).replace(/\s+$/, '') + '...' : d.desc); ds.title = d.desc; r.appendChild(ds);
           var lc = h('div', null, d.loc); lc.title = d.loc; r.appendChild(lc);
-          var rs = h('div', null, d.resp); rs.title = d.resp; r.appendChild(rs);
+          var rs = h('div', null, C1.none(d.resp)); rs.title = rs.textContent; r.appendChild(rs);
           var ac = h('div');
           if (d.btn) {
             var rb = h('button', 'c1-btn', 'R'); rb.type = 'button'; rb.title = $t('calls.respond'); rb.setAttribute('aria-label', $t('calls.respond'));
@@ -333,6 +335,9 @@
     var CODE_SFX = { adam: 'a', charles: 'c', george: 'g' };
     function statusLabel(t) {
       var n = norm(t), id = STATUS_ID[n]; if (id) return $t('st.' + id);
+      // "911 Çağrısına Gidiyor: #25384"; in Turkish the game's own wording stays.
+      var no = C1.lang() !== 'tr' && gx('status.call').test(n) && n.match(/#\s*(\S+)/);
+      if (no) return $t('st.respcall', { n: no[1].toUpperCase() });
       var m = n.match(/^(?:code|kod)\s*(\d+)\s*(.*)$/);
       if (m) {
         if (!m[2] && (m[1] === '6' || m[1] === '7')) return $t('st.c' + m[1]);

@@ -60,6 +60,18 @@ await p.evaluate(()=>{const dd=document.querySelector('.settings-theme-dropdown'
 await p.waitForTimeout(300);
 const hidden=await p.evaluate(()=>[...document.querySelectorAll('.settings-theme-item')].filter(i=>{const q=i.getBoundingClientRect();return document.elementFromPoint(q.left+q.width/2,q.top+q.height/2)!==i}).map(i=>i.dataset.themeValue));
 ok(hidden.length===0,'theme list is not clipped by the settings window'+(hidden.length?' (hidden: '+hidden.join(',')+')':''));
+// theme names follow the language, also after another theme is picked in the same element
+const TH=['Varsayılan','Koyu','Modern Koyu','Modern Koyu (LSPD)','Modern Koyu (LSSD)','LSPD','LSSD','Windows 98','Windows XP'];
+await p.evaluate(T=>{const it=[...document.querySelectorAll('.settings-theme-item')];it.forEach((e,i)=>{if(T[i])e.textContent=T[i];else e.remove()});document.querySelector('.settings-theme-toggle>span').textContent=T[0];__c1.setLang('en')},TH);
+const shown=()=>p.evaluate(()=>['.settings-theme-toggle>span','.settings-theme-item'].map(s=>[...document.querySelectorAll(s)].map(e=>e.hasAttribute('data-c1l')&&getComputedStyle(e).fontSize==='0px'?getComputedStyle(e,'::after').content.slice(1,-1):e.textContent).join('|')));
+await p.waitForTimeout(100);let th=await shown();
+ok(th[0]==='Default'&&th[1]==='Default|Dark|Modern Dark|Modern Dark (LSPD)|Modern Dark (LSSD)|LSPD|LSSD|Windows 98|Windows XP','English: theme names translated ('+th.join(' / ')+')');
+await p.screenshot({path:path.join(__dirname,'dlg-theme.png')});
+const dbl=await p.evaluate(()=>[...document.querySelectorAll('[data-c1l]')].filter(e=>e.getClientRects().length&&e.textContent.trim()&&getComputedStyle(e).fontSize!=='0px').map(e=>e.textContent));
+ok(dbl.length===0,'no label shows its original text next to the translation'+(dbl.length?' ('+dbl.join(', ')+')':''));
+await p.evaluate(()=>{document.querySelector('.settings-theme-toggle>span').firstChild.nodeValue='Koyu'});await p.waitForTimeout(100);th=await shown();ok(th[0]==='Dark','picking another theme updates the name ('+th[0]+')');
+await p.evaluate(()=>{document.querySelector('.settings-theme-toggle>span').firstChild.nodeValue='LSPD'});await p.waitForTimeout(100);th=await shown();ok(th[0]==='LSPD','a theme without a translation shows its own name');
+await p.evaluate(()=>__c1.setLang('tr'));await p.waitForTimeout(100);th=await shown();ok(th[1].startsWith('Varsayılan|Koyu|'),'Turkish: original names back');
 await p.evaluate(()=>__c1.uninstall('off'));
 ok(await p.evaluate(()=>!document.querySelector('[data-c1l],[data-c1d],[data-c1w],[data-c1]')),'uninstall clears dialog tags');
 ok(errs.length===0,'no page errors '+errs.join('|'));

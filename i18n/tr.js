@@ -82,7 +82,8 @@
     'calls.none.active': 'Aktif çağrı yok',
     'calls.none.done': 'Tamamlanmış çağrı yok',
     'calls.nounit': 'Yok',
-    'calls.respond': 'Yanıtla',
+    'calls.closer': 'Kapatan',
+    'calls.respond': 'Müdahale Et',
 
     /* Call detail */
     'det.title': 'Çağrı #{n}',
@@ -117,6 +118,8 @@
     'det.resp': 'Çağrıya Müdahale Et',
     'det.map': 'Haritada İşaretle',
     'det.close': 'Çağrıyı Kapat',
+    'det.assign': 'Birim Ata',
+    'det.add.ph': 'Bu olaya bir yorum ekleyin...',
 
     /* New incident */
     'inc.title': 'Yeni Vaka Oluştur',
@@ -124,6 +127,8 @@
     'inc.loc': 'Konum',
     'inc.prio': 'Öncelik',
     'inc.prio.ph': 'Öncelik seçin',
+    'inc.desc.ph': 'Olay açıklamasını girin...',
+    'inc.loc.ph': 'Olay konumunu girin...',
     'inc.p1': '1 - Yüksek',
     'inc.p2': '2 - Orta',
     'inc.p3': '3 - Düşük',
@@ -188,6 +193,11 @@
     'set.title': 'Ayarlar',
     'set.size': 'Boyut',
     'set.theme': 'Tema',
+    'set.th.default': 'Varsayılan',
+    'set.th.dark': 'Koyu',
+    'set.th.modern': 'Modern Koyu',
+    'set.th.mpd': 'Modern Koyu (LSPD)',
+    'set.th.msd': 'Modern Koyu (LSSD)',
     'set.light': 'Açık',
     'set.dark': 'Koyu (yakında)',
     'set.lang': 'Dil',
@@ -206,6 +216,7 @@
     /* General */
     'gen.none': 'Bulunmuyor.',
     'gen.clear': 'Temizle',
+    'gen.months': 'OCA ŞUB MAR NİS MAY HAZ TEM AĞU EYL EKİ KAS ARA',
     'gen.taskbar': 'Görev çubuğu',
 
     /* What the game's own CAD prints, in this language. The code recognises the original CAD through
@@ -231,14 +242,15 @@
         fields: { cs: ['Çağrı Kodu'], st: ['Durum'], lc: ['Konum'], ph: ['Telefon Numarası'] }
       },
       patterns: {
-        'f.share': 'paylaş', 'f.resp': 'müdahale', 'f.map': 'harita|işaretle', 'f.close': 'kapat',
+        'f.share': 'paylaş', 'f.resp': 'müdahale', 'f.map': 'harita|işaretle', 'f.close': 'kapat', 'f.assign': '^birim ata',
         'inc.desc': 'açıklama', 'inc.loc': 'konum', 'inc.prio.ph': 'öncelik seçin', 'inc.prio': 'öncelik', 'inc.cancel': 'iptal',
         'det.no': '(?:çağrı|olay|kayıt) no', 'det.caller': 'arayan', 'det.time': 'saat|zaman', 'det.status': 'durum',
         'set.title': 'ayarlar', 'set.size': 'boyut|ölçek', 'set.theme': 'tema',
+        'th.default': 'varsayılan', 'th.mpd': 'modern koyu \\(lspd', 'th.msd': 'modern koyu \\(lssd', 'th.modern': 'modern koyu$', 'th.dark': 'koyu$',
         'wide': 'konum|açıklama|durum açıklaması|birimler|müdahale eden|yanıt veren',
-        'log.subject': 'olay|[çÇ]a[ğĞ]r[ıI]', 'log.verb': 'a[çÇ][ıI]ld[ıI]|olu[şŞ]turuldu',
+        'log.subject': 'olay|[çÇ]a[ğĞ]r[ıI]', 'log.verb': 'a[çÇ][ıI]ld[ıI]|olu[şŞ]turuldu', 'log.closed': 'kapat[ıI]ld[ıI]', 'status.call': 'çağrısına gidiyor|olayına gidiyor', 'none': '^yok$',
         'comments.none': 'henüz yorum yok', 'det.units': 'müdahale eden birimler',
-        'badge.unavail': 'müsait değil', 'badge.go': 'yolda|yönel', 'badge.backup': 'destek', 'badge.code': 'kod',
+        'badge.unavail': 'müsait değil', 'badge.go': 'yolda|yönel|gidiyor', 'badge.backup': 'destek', 'badge.code': 'kod',
         'prio.high': 'yüksek', 'prio.mid': 'orta', 'prio.low': 'düşük',
         'bolo.empty': 'henüz|bolo yok', 'msg.all': 'tümü', 'msg.reply': 'yanıt', 'msg.send': 'gönder'
       }
