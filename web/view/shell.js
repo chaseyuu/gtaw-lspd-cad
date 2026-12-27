@@ -512,24 +512,62 @@
     }
 
     /* ---- Broadcasts (BOLO) ---- */
+    // "Name - 27/12 16:04 - 2L15 (LSPD)" followed by the message, with nothing between them in the text.
+    var BOLO = /^\s*(.+?)\s+-\s+(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\s+(\d{1,2}):(\d{2})(?:\s*[AP]M)?\s+-\s+([^()]*?\([^()]+\))\s*([\s\S]*)$/i;
+    function readBolo(el) {
+      var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll('button'), function (b) { b.remove(); });
+      var m = c.textContent.match(BOLO); if (!m) return { text: ampm(T(c)) };
+      // Months count from January; the hour is 24-hour in the game's text.
+      return { from: m[1], time: ampm(c.textContent.match(/\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\s+\d{1,2}:\d{2}(?:\s*[AP]M)?/i)[0]), month: +m[3],
+        at: ((+m[3] * 31 + +m[2]) * 24 + +m[4]) * 60 + +m[5], unit: m[6].replace(/\s+/g, ' ').trim(), text: m[7].trim() };
+    }
+    // Newest first. The dates carry no year, so December counts as older than January. Without dates the game's order stays.
+    function newestFirst(list) {
+      if (!list.length || list.some(function (d) { return d.at === undefined; })) return list;
+      var wraps = list.some(function (d) { return d.month === 12; }) && list.some(function (d) { return d.month === 1; });
+      list.forEach(function (d, i) { d.i = i; if (wraps && d.month > 6) d.at -= 13 * 31 * 24 * 60; });
+      var rising = list[0].at < list[list.length - 1].at;   // the game's own order decides within the same minute
+      return list.sort(function (a, b) { return b.at - a.at || (rising ? b.i - a.i : a.i - b.i); });
+    }
+    var boloV = null;
     function renderBolo() {
       var tab = tabEl('bolo-tab'); if (!tab) return;
-      var ta = tab.querySelector('textarea'), send = [].filter.call(tab.querySelectorAll('button.btn'), function (b) { return !b.closest('#bolo-history'); })[0];
-      var list = tab.querySelector('#bolo-list'), items = list ? [].map.call(list.children, T).filter(function (t) { return t && !gx('bolo.empty', '^', 'i').test(t); }) : [];
-      // An empty list gives an empty signature, which looks like "already drawn"; the prefix keeps the form showing.
-      if (!begin('bolo|' + items.join('^'))) return;
-      var panel = head($t('bolo.title')), body = h('div', 'c1-pbody');
-      var fg = h('div', 'c1-fg'); fg.appendChild(h('label', null, $t('bolo.msg')));
-      var mine = h('textarea', 'c1-in'); mine.rows = 4; if (ta) mine.value = ta.value; if (ta) mine.addEventListener('input', function (e) { if (e.isTrusted) bridge.set(ta, mine.value, e); });
-      fg.appendChild(mine);
-      var sb = h('button', 'c1-btn pri', $t('bolo.send')); sb.type = 'button'; sb.style.marginTop = '8px';
-      sb.addEventListener('click', function (e) { if (bridge.pressEl(send, e)) mine.value = ''; });
-      fg.appendChild(sb); body.appendChild(fg);
-      body.appendChild(h('div', 'c1-sub', $t('bolo.recent')));
-      var lst = h('div', 'c1-list');
+      var ta = tab.querySelector('textarea'), list = tab.querySelector('#bolo-list');
+      var items = newestFirst(list ? [].filter.call(list.children, function (x) { var t = T(x); return t && !gx('bolo.empty', '^', 'i').test(t); }).map(readBolo) : []);
+      // The form stays while only the list changes, so a new broadcast does not interrupt typing.
+      if (!boloV || !boloV.list.isConnected || boloV.ta !== ta) {
+        incEl.textContent = ''; incSig = 'bolo';
+        var panel = head($t('bolo.title')), body = h('div', 'c1-pbody c1-bolo');
+        var fg = h('div', 'c1-fg'); fg.appendChild(h('label', null, $t('bolo.msg')));
+        var mine = h('textarea', 'c1-in'); mine.rows = 4; if (ta) mine.value = ta.value; if (ta) mine.addEventListener('input', function (e) { if (e.isTrusted) bridge.set(ta, mine.value, e); });
+        fg.appendChild(mine);
+        var sb = h('button', 'c1-btn pri', $t('bolo.send')); sb.type = 'button'; sb.style.marginTop = '8px';
+        sb.addEventListener('click', function (e) {
+          var send = [].filter.call(tabEl('bolo-tab').querySelectorAll('button.btn'), function (b) { return !b.closest('#bolo-history'); })[0];
+          if (bridge.pressEl(send, e)) mine.value = '';
+        });
+        fg.appendChild(sb); body.appendChild(fg);
+        body.appendChild(h('div', 'c1-sub', $t('bolo.recent')));
+        var box = h('div', 'c1-list'); body.appendChild(box); panel.appendChild(body);
+        boloV = { list: box, ta: ta, sig: null };
+      }
+      var sig = JSON.stringify(items); if (sig === boloV.sig) return;
+      boloV.sig = sig;
+      var lst = boloV.list, top = lst.scrollTop, tall = lst.scrollHeight;
+      lst.textContent = '';
       if (!items.length) lst.appendChild(h('div', 'c1-empty', $t('bolo.none.sent')));
-      items.forEach(function (t) { var r = h('div', 'c1-msg', ampm(t)); r.addEventListener('click', function () { r.classList.toggle('open'); }); lst.appendChild(r); });
-      body.appendChild(lst); panel.appendChild(body);
+      items.forEach(function (d) {
+        var r = h('div', 'c1-msg');
+        if (d.at !== undefined) {
+          [['unit', d.unit], ['from', d.from], ['time', d.time]].forEach(function (f) {
+            var l = h('div'); l.appendChild(h('b', null, $t('bolo.c.' + f[0]) + ': ')); l.appendChild(document.createTextNode(f[1])); r.appendChild(l);
+          });
+          r.appendChild(h('hr'));
+        }
+        r.appendChild(h('div', 'c1-msgt', d.text)); lst.appendChild(r);
+      });
+      // At the top the newest comes into view; further down the reader keeps their place.
+      if (top > 0) lst.scrollTop = top + lst.scrollHeight - tall;
     }
 
     /* ---- DMV (stolen vehicles) ---- */
@@ -709,7 +747,7 @@
     }
     // Language change: drop the shell and cached views; the caller rebuilds in the same task.
     function relang() {
-      unmount(); incV = null; unitV = null; myRefs = null; msgSync = null; lastPage = ''; incSig = '';
+      unmount(); incV = null; unitV = null; boloV = null; myRefs = null; msgSync = null; lastPage = ''; incSig = '';
     }
     return { refresh: refresh, unmount: unmount, relang: relang };
   })();

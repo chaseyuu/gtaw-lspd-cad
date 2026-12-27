@@ -63,7 +63,10 @@
 .c1-night #c1-shell .c1-thead,.c1-night table thead th,.c1-night .roster-table .roster-header{background:linear-gradient(#1a30a8,#0e1c78)!important;color:var(--n-white)!important;border-bottom-color:var(--n-line)!important}
 .c1-night #c1-shell .c1-thead>div{border-right-color:var(--n-line)}
 .c1-night #c1-shell .c1-tbody,.c1-night #c1-shell .c1-list{background:var(--c1-panel);border-color:var(--n-line)}
-.c1-night #c1-shell .c1-r,.c1-night #c1-shell .c1-msg,.c1-night #c1-shell .c1-m{border-bottom-color:#16289a}
+.c1-night #c1-shell .c1-msg{border-bottom-color:#4a6fd8}
+.c1-night #c1-shell .c1-msg hr{border-top-color:#2a4fb8}
+.c1-night #c1-shell .c1-msg b{color:#eaffd2}
+.c1-night #c1-shell .c1-r,.c1-night #c1-shell .c1-m{border-bottom-color:#16289a}
 .c1-night #c1-shell .c1-r:hover,.c1-night #c1-shell .c1-m:hover,.c1-night tr.incident-row:hover td{background:var(--n-row)!important}
 .c1-night #c1-shell .c1-r.sel,.c1-night #c1-shell .c1-r.sel:hover,.c1-night #c1-shell .c1-m.sel,.c1-night #c1-shell .c1-m.sel:hover,
 .c1-night tr.incident-row.selected td,.c1-night tr.incident-row.active td{background:var(--n-sel)!important;color:#fff!important}

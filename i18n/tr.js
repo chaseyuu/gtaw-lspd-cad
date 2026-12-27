@@ -150,6 +150,7 @@
     'bolo.recent': 'Son Bildiriler',
     'bolo.c.time': 'Saat',
     'bolo.c.from': 'Gönderen',
+    'bolo.c.unit': 'Birim',
     'bolo.c.bolo': 'Bildiri',
     'bolo.none': 'Bildiri yok',
     'bolo.none.sent': 'Henüz bir suç bildirisi gönderilmedi.',

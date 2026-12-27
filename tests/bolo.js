@@ -1,0 +1,36 @@
+// Broadcasts: layout, order, scrolling. Usage: NODE_PATH=$(npm root -g) node tests/bolo.js
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
+const W=p=>fs.readFileSync(path.join(__dirname,'..','build','web',p),'utf8');
+let fail=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fail++};
+const LONG='2L15, 15:49 civarında Movie Star Way bölgesinde bir araç alarmı çaldı. Siyah kapüşonlu ve siyah maskeli bir şüpheli yeşil bir motosikletle uzaklaştı. İki kısa kovalamacadan sonra en son Rockford Hills ve Vinewood arasında görüldü, plaka alınamadı.';
+const item=(n,t,u,x)=>'<div><button class="supervisor-btn">Sil</button><div>'+n+' - '+t+' - '+u+'</div><div>'+x+'</div></div>';
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:660,height:960}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+path.join(__dirname,'mock-cad.html'));
+const set=h=>p.evaluate(h=>{__store['bolo-tab'].querySelector('#bolo-list').innerHTML=h},h).then(()=>p.waitForTimeout(100));
+await set(item('Owen Johnson','27/12 15:12','220A (LSSD)','Siyah Sultan, plaka 12ABC345.')+item('Jack Walker','27/12 16:04','2L15 (LSPD)',LONG));
+await p.evaluate(([js,css])=>{(0,eval)('var __C1_OPTS={mode:"shell",lang:"en"};'+js);return __c1.install(css)},[W('c1.js'),W('c1.css')]);
+await p.click('#c1-shell .c1-fk:nth-child(4)');await p.waitForTimeout(300);
+const msgs=()=>p.evaluate(()=>[...document.querySelectorAll('#c1-pg .c1-msg')].map(x=>x.innerText));
+let m=await msgs();
+ok(/^Unit: 2L15 \(LSPD\)\nSender: Jack Walker\nTime: 27\/12 4:04 PM\n/.test(m[0]),'header fields on their own lines, newest first');
+ok(m[0].includes(LONG),'whole message shown, its own times untouched');
+ok(/^Unit: 220A \(LSSD\)/.test(m[1])&&!m.join().includes('Sil'),'other agency shown, button text left out');
+ok(await p.evaluate(()=>[...document.querySelectorAll('.c1-msgt')].every(x=>x.scrollHeight<=x.clientHeight+1)),'message not cut');
+const many=n=>Array.from({length:n},(_,i)=>item('Jack Walker','27/12 1'+(i%10)+':0'+(i%7),'2L'+(10+i)+' (LSPD)',LONG)).join('');
+await set(many(8));
+const box=()=>p.evaluate(()=>{const l=document.querySelector('#c1-pg .c1-list'),g=document.querySelector('#c1-pg').getBoundingClientRect(),r=l.getBoundingClientRect();return{s:l.scrollHeight>l.clientHeight,in:r.bottom<=g.bottom,top:l.scrollTop,form:document.querySelector('#c1-pg .c1-bolo').scrollTop}});
+let x=await box();ok(x.s&&x.in,'a long list scrolls inside the page');
+await p.hover('#c1-pg .c1-msg');await p.mouse.wheel(0,200);await p.waitForTimeout(150);x=await box();ok(x.top>0&&x.form===0,'wheel scrolls the list, the form stays');
+const seen=()=>p.evaluate(()=>{const l=document.querySelector('#c1-pg .c1-list').getBoundingClientRect();const e=[...document.querySelectorAll('#c1-pg .c1-msg')].find(c=>c.getBoundingClientRect().bottom>l.top+1);return e.innerText.slice(0,12)+Math.round(e.getBoundingClientRect().top)});
+await p.focus('#c1-pg textarea');await p.keyboard.type('Test');const s0=await seen();
+await set(item('Ray Cole','28/12 09:00','1A20 (LSPD)','Yeni bildiri.')+many(8));
+ok((await msgs())[0].includes('1A20'),'a new broadcast goes to the top');ok(await seen()===s0,'the reader keeps their place');
+ok(await p.evaluate(()=>document.activeElement===document.querySelector('#c1-pg textarea')&&document.activeElement.value==='Test'),'typing is not interrupted');
+await set(item('A B','31/12 23:50','1A1 (LSPD)','eski')+item('C D','01/01 00:10','1A2 (LSPD)','yeni'));ok((await msgs())[0].includes('1A2'),'new year: January above December');
+await set(item('A B','27/12 16:04','1A1 (LSPD)','ilk')+item('C D','27/12 16:05','1A2 (LSPD)','b')+item('C D','27/12 16:05','1A3 (LSPD)','c'));ok((await msgs())[0].includes('1A3'),'same minute: the later one first');
+await set('<div>19:50 Dispatch: Siyah Sultan.</div>');m=await msgs();ok(m.length===1&&m[0]==='7:50 PM Dispatch: Siyah Sultan.','unknown format shown as is');
+await set('');ok((await p.innerText('#c1-pg .c1-list')).includes('No broadcasts'),'empty list says so');
+await p.evaluate(()=>__c1.setLang('tr'));await set(item('Jack Walker','27/12 16:04','2L15 (LSPD)',LONG));ok(/^Birim: .*\nGönderen: .*\nSaat: /.test((await msgs())[0]),'Turkish labels');
+ok(errs.length===0,'no page errors '+errs.join('; '));
+if(process.env.SHOT){await p.evaluate(()=>{__c1.setLang('en');__c1.setPref('night','1')});await set(many(5));await p.screenshot({path:process.env.SHOT})}
+await b.close();process.exit(fail?1:0)})();
