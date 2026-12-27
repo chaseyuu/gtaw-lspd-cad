@@ -61,5 +61,9 @@ await p.mouse.move(300,900);await p.waitForTimeout(400);
 ok(!(await p.evaluate(()=>!!document.querySelector('#c1-pg .c1-tip')))&&!(await p.evaluate(()=>document.querySelector('#roster-tab .personnel-name-wrapper').classList.contains('tip-active'))),'leaving closes ours and the original tip');
 await p.click('#c1-pg .c1-r:nth-child(1) .c1-dd >> nth=0');await p.waitForTimeout(250);
 await p.screenshot({path:path.join(__dirname,'pg-units-dd.png')});
+// rows are cached: one changed outside the page must be read again when it comes back
+await p.evaluate(()=>{const r=__store['roster-tab'].querySelector('.roster-row'),par=r.parentNode,nx=r.nextSibling;r.remove();window.__put=()=>{r.querySelector('.roster-location').textContent='Paleto Bay';par.insertBefore(r,nx)}});
+await p.waitForTimeout(100);await p.evaluate(()=>__put());await p.waitForTimeout(100);
+ok((await p.innerText('#c1-pg')).includes('Paleto Bay'),'a row changed outside the page is read again');
 ok(errs.length===0,'no page errors '+errs.join(';'));
 await b.close();process.exit(fail?1:0)})();

@@ -210,16 +210,18 @@
       for (var i = 0; i < rs.length; i++) { var c = rs[i].children[0]; if (c && c.textContent.trim() === no) return rs[i]; }
       return no ? null : rs[n];
     }
+    function readInc(r) {
+      var td = r.children, tx = function (n) { return td[n] ? td[n].textContent.trim() : ''; }, tm = tx(1).match(/\d{1,2}:\d{2}/);
+      return { btn: !!r.querySelector('button.btn-primary'), no: tx(0), time: ampm(tm ? tm[0] : tx(1)), caller: tx(2), desc: tx(3), loc: tx(4),
+        p: prio(tx(5)), resp: tx(6) };
+    }
     var incV = null;
     function renderInc() {
       var tab = document.getElementById('incidents-tab'); if (!tab) return;
       var tbtn = tab.querySelectorAll('.incident-tab-btn'), fbtn = tab.querySelectorAll('.incident-filter-btn');
       var rows = tab.querySelectorAll('tbody tr.incident-row'), data = [];
       for (var i = 0; i < rows.length; i++) {
-        var td = rows[i].children, tm = (td[1] && td[1].textContent || '').match(/\d{1,2}:\d{2}/);
-        data.push({ i: i, btn: !!rows[i].querySelector('button.btn-primary'), no: td[0] ? td[0].textContent.trim() : '', time: ampm(tm ? tm[0] : (td[1] ? td[1].textContent.trim() : '')),
-          caller: td[2] ? td[2].textContent.trim() : '', desc: td[3] ? td[3].textContent.trim() : '', loc: td[4] ? td[4].textContent.trim() : '',
-          p: prio(td[5] ? td[5].textContent : ''), resp: td[6] ? td[6].textContent.trim() : '' });
+        data.push(C1.readRow(rows[i], readInc)); data[i].i = i;
       }
       var ti = 0, fi = 0, k;
       for (k = 0; k < tbtn.length; k++) if (tbtn[k].classList.contains('active')) ti = k;
@@ -468,18 +470,21 @@
       for (var k = 0; k < bs.length; k++) if ((T(bs[k]) === '+') === plus) return bs[k];
       return null;
     }
+    function readUnit(r) {
+      var names = [].map.call(r.querySelectorAll('.personnel-name-wrapper > span'), T);
+      var cs = r.querySelector('.roster-callsign > div'), st = r.querySelector('.roster-status, .roster-status-dropdown .dropdown-toggle > span');
+      var ty = r.querySelector('.roster-type, .roster-type-dropdown .dropdown-toggle > span'), lc = r.querySelector('.roster-location');
+      var bs = r.querySelectorAll('.supervisor-btn'), plus = false, map = false;
+      for (var k = 0; k < bs.length; k++) { if (T(bs[k]) === '+') plus = true; else map = true; }
+      return { cs: T(cs), names: names, st: T(st), ty: T(ty), lc: T(lc), plus: plus, map: map,
+        sd: !!r.querySelector('.roster-status-dropdown .dropdown-toggle'), td: !!r.querySelector('.roster-type-dropdown .dropdown-toggle') };
+    }
     var unitV = null;
     function renderUnits() {
       var tab = tabEl('roster-tab'); if (!tab) return;
       var rows = tab.querySelectorAll('#roster-list .roster-row'), data = [];
       for (var i = 0; i < rows.length; i++) {
-        var r = rows[i], names = [].map.call(r.querySelectorAll('.personnel-name-wrapper > span'), T);
-        var cs = r.querySelector('.roster-callsign > div'), st = r.querySelector('.roster-status, .roster-status-dropdown .dropdown-toggle > span');
-        var ty = r.querySelector('.roster-type, .roster-type-dropdown .dropdown-toggle > span'), lc = r.querySelector('.roster-location');
-        var bs = r.querySelectorAll('.supervisor-btn'), plus = false, map = false;
-        for (var k = 0; k < bs.length; k++) { if (T(bs[k]) === '+') plus = true; else map = true; }
-        data.push({ i: i, cs: T(cs), names: names, st: T(st), ty: T(ty), lc: T(lc), plus: plus, map: map,
-          sd: !!r.querySelector('.roster-status-dropdown .dropdown-toggle'), td: !!r.querySelector('.roster-type-dropdown .dropdown-toggle') });
+        data.push(C1.readRow(rows[i], readUnit)); data[i].i = i;
       }
       data.forEach(function (d) { d.rk = rankOf(d.ty); });
       data.sort(function (a, b) { return a.rk - b.rk || a.i - b.i; });

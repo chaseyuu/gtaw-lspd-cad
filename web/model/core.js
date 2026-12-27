@@ -113,18 +113,18 @@
     return (normC[s] = s.replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr'));
   }
 
-  var tagged = [];
   function tag(el, role) {
     if (!el) return false;
     if (el.getAttribute('data-c1') !== role) { el.setAttribute('data-c1', role); }
-    if (tagged.indexOf(el) < 0) tagged.push(el);
     return true;
   }
 
-  var found = {};
+  /* The roles found last time are kept while changes stay inside the content area (a unit's status, a new call). */
+  var found = null, foundRoot = null, layoutChanged = true;
   /*@ICONS@*/
 
   function scan() {
+    if (found && !layoutChanged && foundRoot && foundRoot.isConnected) return found;
     var f = {};
     Object.keys(SEL).forEach(function (k) { f[k] = tag(q(k), k); });
     var nav = q('nav'), tabs = q('tabs');
@@ -142,7 +142,7 @@
       if (b.querySelector('.fa-cog, .fa-gear, .fa-cogs') || b.hasAttribute('title')) f.cog = tag(b, 'cog');
       else if (/^[×x✕]$/i.test((b.textContent || '').trim())) f.close = tag(b, 'close');
     });
-    found = f;
+    found = f; foundRoot = q('root'); layoutChanged = false;
     return f;
   }
 
@@ -184,9 +184,29 @@
   var styleEl = null, mo = null, mo2 = null, mo2Root = null, timer = 0, rootEl = null;
   /* Tracks which part changed so unchanged pages are not read again. */
   var contentEl = null, dirty = true;
+  /* Rows read from the original tables, kept until something inside the row changes. */
+  var rowData = new WeakMap();
+  C1.readRow = function (row, read) {
+    var d = rowData.get(row);
+    if (!d) rowData.set(row, d = read(row));
+    return d;
+  };
+  // Rows that come back into the page may have changed while they were out of it.
+  function forgetRows(list) {
+    for (var i = 0; i < list.length; i++) {
+      var n = list[i];
+      if (n.nodeType !== 1) continue;
+      if (n.matches('.roster-row, .incident-row')) rowData.delete(n);
+      else if (n.querySelector('.roster-row, .incident-row')) { rowData = new WeakMap(); return; }
+    }
+  }
   function touch(el) {
+    var inside = contentEl && contentEl.isConnected && contentEl !== el && contentEl.contains(el);
+    if (!inside) layoutChanged = true;
+    var row = el.closest('.roster-row, .incident-row');
+    if (row) rowData.delete(row);
     if (dirty) return;
-    if (!contentEl || !contentEl.isConnected || contentEl.contains(el)) dirty = true;
+    if (inside || !contentEl || !contentEl.isConnected || contentEl === el) dirty = true;
   }
   C1.isDirty = function () { return dirty; };
   // Did these nodes mount or unmount the CAD?
@@ -366,7 +386,7 @@
 
   var lastOk = null;
   C1.stats = { applies: 0 };
-  C1.__applyForTest = function (full) { if (full) dirty = true; return apply(); };
+  C1.__applyForTest = function (full) { if (full) { dirty = layoutChanged = true; rowData = new WeakMap(); } return apply(); };
   function apply() {
     C1.stats.applies++;
     var c = compat();
@@ -422,7 +442,7 @@
         document.head.appendChild(styleEl);
       }
       styleEl.textContent = css || '';
-      dirty = true;
+      dirty = layoutChanged = true;
       var c = apply();
       var theme = '';
       if (rootEl) rootEl.className.split(/\s+/).forEach(function (n) { if (/^theme-/.test(n)) theme = n; });
@@ -433,15 +453,15 @@
         mo = new MutationObserver(function (recs) {
           var r0 = q('root'), any = false;
           // A new, removed or replaced CAD root means a rebuild. Nodes outside the CAD get one contains() test.
-          if (r0 !== mo2Root) { any = true; dirty = true; }
+          if (r0 !== mo2Root) { any = true; dirty = layoutChanged = true; }
           for (var i = 0; i < recs.length; i++) {
             var t = recs[i].target, el = t.nodeType === 1 ? t : t.parentElement;
             if (!el) continue;
             if (r0) {
               if (!r0.contains(el)) continue;
               if (el.closest && el.closest('#c1-shell')) continue;     // our own interface
-              any = true; touch(el);
-            } else if (touchesCad(recs[i].addedNodes)) { any = true; dirty = true; }   // no CAD yet: wait for it
+              any = true; forgetRows(recs[i].addedNodes); touch(el);
+            } else if (touchesCad(recs[i].addedNodes)) { any = true; dirty = layoutChanged = true; }   // no CAD yet: wait for it
           }
           if (any) schedule();
         });
@@ -461,13 +481,11 @@
     if (C1.shell) C1.shell.unmount();
     C1.hud.stop();
     if (rootEl) rootEl.classList.remove('c1-on', 'c1-night');
-    tagged.forEach(function (el) { el.removeAttribute('data-c1'); });
     [].forEach.call(document.querySelectorAll('[data-c1set]'), function (el) { el.parentNode.removeChild(el); });
-    [].forEach.call(document.querySelectorAll('[data-c1l],[data-c1d],[data-c1w],[data-c1log],[data-c1x],[data-c1^="m-"]'), function (el) {
+    [].forEach.call(document.querySelectorAll('[data-c1l],[data-c1d],[data-c1w],[data-c1log],[data-c1x],[data-c1]'), function (el) {
       ['data-c1l', 'data-c1d', 'data-c1w', 'data-c1log', 'data-c1t', 'data-c1x'].forEach(function (a) { el.removeAttribute(a); });
-      if (/^m-/.test(el.getAttribute('data-c1') || '')) el.removeAttribute('data-c1');
+      el.removeAttribute('data-c1');
     });
-    tagged = [];
     ['placeholder', 'title'].forEach(function (a) {
       [].forEach.call(document.querySelectorAll('[data-c1o-' + a + ']'), function (el) { el.setAttribute(a, el.getAttribute('data-c1o-' + a)); el.removeAttribute('data-c1o-' + a); });
     });
